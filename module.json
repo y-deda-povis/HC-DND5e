@@ -1,15 +1,16 @@
 {
   "id": "pf2e-shield-action-mechanic-from-dnd",
-  "title": "PF2e Shield action Mechanic from DnD",
+  "title": "Hardness & Cover: D&D 5e",
   "description": "PF2e-style Shield Block, Hardness, shield Hit Points, Broken Threshold, repair, tower-shield cover, and shield bashes for D&D5e.",
   "version": "1.6.2",
   "authors": [
     {
       "name": "y_deda_povis"
+      "url": "https://github.com/y-deda-povis"
     }
   ],
   "compatibility": {
-    "minimum": "14.370",
+    "minimum": "14",
     "verified": "14.370"
   },
   "relationships": {
