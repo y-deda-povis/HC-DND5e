@@ -1,5 +1,5 @@
 {
-  "pf2e-shield-action-mechanic-from-dnd": {
+  "hc-dnd5e": {
     "Block": {
       "Title": "Shield Block",
       "IncomingDamage": "Incoming damage: {damage}",

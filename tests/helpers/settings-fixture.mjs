@@ -4,7 +4,7 @@ import Handlebars from 'handlebars';
 import {parseHTML} from 'linkedom';
 import {createSettingsWindowClass,registerSettingsWindow} from '../../scripts/settings-window.mjs';
 import {SETTING_KEYS} from '../../scripts/settings-model.mjs';
-const ID='pf2e-shield-action-mechanic-from-dnd',base=new URL('../../',import.meta.url);
+const ID='hc-dnd5e',base=new URL('../../',import.meta.url);
 const main=readFileSync(new URL('scripts/shield-mechanic.mjs',base),'utf8');
 Handlebars.registerHelper('checked',v=>v?'checked':'');
 const template=Handlebars.compile(readFileSync(new URL('templates/settings-window.hbs',base),'utf8'));

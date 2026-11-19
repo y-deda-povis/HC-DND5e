@@ -5,7 +5,7 @@
  * Надетый исправный щит позволяет блокировать урон без отдельного поднятия щита.
  */
 
-const MODULE_ID = "pf2e-shield-action-mechanic-from-dnd";
+const MODULE_ID = "hc-dnd5e";
 const SYSTEM_ID = "dnd5e";
 const CONFIG_FLAG = "config";
 const STATE_FLAG = "state";

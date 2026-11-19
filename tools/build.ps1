@@ -1,8 +1,14 @@
+param([string]$OutputDirectory)
+
 $ErrorActionPreference = 'Stop'
 $moduleRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $moduleRoot 'module.json') | ConvertFrom-Json
-if ((Split-Path $moduleRoot -Leaf) -ne $manifest.id) { throw 'Module folder must match module ID.' }
-$outputRoot = Split-Path $moduleRoot -Parent
+if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
+    $outputRoot = Split-Path $moduleRoot -Parent
+} else {
+    New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
+    $outputRoot = (Resolve-Path -LiteralPath $OutputDirectory).Path
+}
 $zipName = "$($manifest.id)-v$($manifest.version).zip"
 $zipPath = Join-Path $outputRoot $zipName
 if (Test-Path -LiteralPath $zipPath) { throw "Archive already exists: $zipPath" }

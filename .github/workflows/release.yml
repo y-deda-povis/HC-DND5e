@@ -1,0 +1,32 @@
+name: Publish Foundry module assets
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build module archive
+        shell: pwsh
+        run: |
+          $manifest = Get-Content -Raw module.json | ConvertFrom-Json
+          if ("v$($manifest.version)" -ne $env:GITHUB_REF_NAME) {
+            throw "Release tag $env:GITHUB_REF_NAME does not match manifest version $($manifest.version)."
+          }
+          ./tools/build.ps1 -OutputDirectory $env:GITHUB_WORKSPACE
+          $versioned = Join-Path $env:GITHUB_WORKSPACE "$($manifest.id)-v$($manifest.version).zip"
+          Copy-Item -LiteralPath $versioned -Destination (Join-Path $env:GITHUB_WORKSPACE "$($manifest.id).zip")
+      - name: Upload module assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            hc-dnd5e-v*.zip
+            hc-dnd5e.zip
+          fail_on_unmatched_files: true
