@@ -1,0 +1,54 @@
+<div class="shield-settings-layout">
+  <div class="shield-settings-toolbar">
+    <label class="shield-settings-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" data-settings-search placeholder="{{ui.Search}}" aria-label="{{ui.Search}}"></label>
+    <span class="shield-hint">{{#if gm}}{{ui.ScopeWorld}}{{else}}{{ui.ScopeClient}}{{/if}}<br>{{ui.SaveHint}}</span>
+  </div>
+  <div class="shield-settings-workspace">
+    <nav class="shield-settings-nav" aria-label="{{ui.Search}}">
+      {{#each sections}}<button type="button" data-section="{{id}}"><i class="fa-solid {{icon}}" aria-hidden="true"></i><span>{{label}}</span></button>{{/each}}
+    </nav>
+    <div class="shield-settings-main">
+      <p data-search-count class="shield-hint" role="status" hidden></p>
+      {{#each sections}}
+      <section data-section-panel="{{id}}">
+        <div class="shield-settings-heading"><h2>{{label}}</h2>{{#if resettable}}<button type="button" class="shield-reset" data-reset="{{id}}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> {{../ui.Reset}}</button>{{/if}}</div>
+        <p class="shield-hint shield-settings-description">{{description}}</p>
+        {{#each groups}}
+        <section class="shield-settings-card" data-settings-card>
+          <h3>{{label}}</h3>
+          {{#each fields}}
+          <div class="shield-setting-row {{#if options}}shield-setting-stacked{{/if}} {{#if file}}shield-setting-stacked{{/if}}" data-setting-row>
+            <div><label for="{{id}}">{{name}}</label>{{#if client}}<span class="shield-device">{{../../../ui.Device}}</span>{{/if}}<p class="shield-hint" id="{{id}}-hint">{{hint}}</p></div>
+            {{#if boolean}}<input class="shield-toggle" type="checkbox" id="{{id}}" data-setting="{{key}}" aria-describedby="{{id}}-hint" {{checked value}}>
+            {{else if options}}<select id="{{id}}" data-setting="{{key}}" aria-describedby="{{id}}-hint">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            {{else if number}}<input type="number" id="{{id}}" data-setting="{{key}}" value="{{value}}" min="{{range.min}}" max="{{range.max}}" step="{{range.step}}" aria-describedby="{{id}}-hint" required>
+            {{else}}<div class="shield-file-field"><input type="text" id="{{id}}" data-setting="{{key}}" value="{{value}}" aria-describedby="{{id}}-hint">{{#if file}}<button type="button" data-file="{{key}}" aria-label="{{../../../ui.File}}" title="{{../../../ui.File}}"><i class="fa-solid fa-file-audio" aria-hidden="true"></i></button>{{/if}}</div>{{/if}}
+          </div>
+          {{/each}}
+        </section>
+        {{/each}}
+        {{#if templates}}
+        <section class="shield-settings-card" data-settings-card>
+          <h3>{{label}}</h3><p class="shield-hint">{{../ui.TemplatesHint}}</p>
+          <div data-template-list></div><button type="button" data-template-new><i class="fa-solid fa-plus" aria-hidden="true"></i> {{../ui.NewTemplate}}</button>
+          <p class="shield-draft-note">{{../ui.DraftHint}}</p>
+        </section>
+        {{/if}}
+        {{#if blacklist}}
+        <section class="shield-settings-card shield-blacklist-card" data-settings-card data-blacklist-panel>
+          <h3>{{label}}</h3><p class="shield-hint">{{../ui.BlacklistHint}}</p>
+          <div class="blacklist-toolbar"><input type="search" name="blacklistSearch" placeholder="{{../blacklist.Search}}" aria-label="{{../blacklist.Search}}"><span data-blacklist-count role="status"></span></div>
+          <div class="blacklist-drop"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> {{../blacklist.DropHere}}</div>
+          <div class="blacklist-add"><select name="blacklistKind" aria-label="{{../blacklist.Method}}"><option value="name">{{../blacklist.ByName}}</option><option value="id">{{../blacklist.ByReference}}</option></select><input name="blacklistValue" placeholder="{{../blacklist.AddPlaceholder}}" aria-label="{{../blacklist.AddPlaceholder}}"><button type="button" data-blacklist-add title="{{../blacklist.Add}}" aria-label="{{../blacklist.Add}}"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div>
+          <div class="blacklist-table-scroll"><table><thead><tr><th>{{../blacklist.Name}}</th><th>{{../blacklist.Method}}</th><th><span class="sr-only">{{../blacklist.Delete}}</span></th></tr></thead><tbody data-blacklist-rows></tbody></table></div>
+          <details><summary>{{../blacklist.Help}}</summary><p class="shield-hint">{{../blacklist.Hint}}</p></details>
+          <p class="shield-draft-note">{{../ui.DraftHint}}</p>
+        </section>
+        {{/if}}
+      </section>
+      {{/each}}
+      <p data-no-results hidden>{{ui.NoResults}}</p>
+    </div>
+  </div>
+  <footer class="shield-settings-footer"><span data-draft-status role="status">{{ui.Clean}}</span><button type="button" data-cancel>{{ui.Cancel}}</button><button type="submit" data-save>{{ui.Save}}</button></footer>
+</div>

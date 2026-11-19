@@ -1,0 +1,398 @@
+{
+  "pf2e-shield-action-mechanic-from-dnd": {
+    "Block": {
+      "Title": "Shield Block",
+      "IncomingDamage": "Incoming damage: {damage}",
+      "Prompt": "Use “{shield}” against “{attack}”?",
+      "Remaining": "After Hardness: {remaining} damage to the shield and bearer.",
+      "Use": "Shield Block",
+      "Pass": "Do not block",
+      "CardTitle": "Shield Block",
+      "CardWith": "blocks with",
+      "Damage": "Incoming damage",
+      "Hardness": "Absorbed by Hardness",
+      "ToActor": "Damage to bearer",
+      "ToShield": "Damage to shield",
+      "ShieldHP": "Shield HP",
+      "ManualTitle": "Manual Shield Block",
+      "ManualPrompt": "Enter final incoming damage (after resistances). {shield} absorbs up to {hardness}.",
+      "HiddenDamage": "Incoming damage: ?",
+      "AttackKind": "Incoming attack type",
+      "UnknownAttack": "Unknown attack",
+      "Timer": "Time remaining:",
+      "Seconds": "sec.",
+      "Source": "Damage source: ID/UUID or name (required when blacklist is non-empty)"
+    },
+    "State": {
+      "Broken": "Broken",
+      "Destroyed": "Destroyed"
+    },
+    "Repair": {
+      "Title": "Repair Shield",
+      "Prompt": "{shield}: {hp}/{maxHP} HP. Enter HP restored after your Craft check.",
+      "Amount": "HP restored",
+      "Use": "Repair",
+      "Card": "{shield} regains {repair} HP: {hp}/{maxHP}."
+    },
+    "Bash": {
+      "Attack": "Shield Bash: {shield}",
+      "Damage": "Shield Bash damage: {shield} ({type})"
+    },
+    "Cover": {
+      "EffectName": "Take Cover behind {shield}"
+    },
+    "Config": {
+      "Title": "PF2e shield settings: {shield}",
+      "Hint": "These values are stored on this item. A preset fills the standard PF2e values; every field can then be adjusted.",
+      "PF2eStats": "PF2e statistics",
+      "Preset": "Shield template",
+      "Hardness": "Hardness",
+      "MaxHP": "Maximum HP",
+      "BrokenThreshold": "Broken Threshold",
+      "ACBonus": "AC bonus",
+      "Enabled": "Enable PF2e shield mechanics for this item",
+      "Bash": "Shield Bash",
+      "BashBonus": "Extra attack bonus",
+      "BashDamage": "Damage formula",
+      "BashType": "Damage type",
+      "BashProficient": "Add proficiency bonus",
+      "SyncAC": "Write PF2e AC bonus to the dnd5e armor field",
+      "ButtonTooltip": "Configure PF2e shield mechanics",
+      "blockRanged": "Block ranged attacks",
+      "blockSpellAttacks": "Block spell damage",
+      "meleeOnly": "Block melee attacks only",
+      "BlockRules": "Eligible attacks",
+      "BlockRulesHint": "Disabling spell blocking excludes all spell damage: attack rolls, saving throws, areas and automatic damage. Melee only excludes ranged attacks and non-attack damage. Melee spell attacks also require spell blocking. With restrictions enabled, unknown sources cannot be blocked automatically; specify their type in manual blocking.",
+      "MagicRequired": "Spell damage blocking is unavailable: this shield lacks the Magical property. Add it in the standard item settings.",
+      "MagicRuleHint": "This world requires the Magical property to block spell damage. A template permission does not override this requirement."
+    },
+    "Sheet": {
+      "Title": "PF2e Shield Status",
+      "Tab": "PF2e Shield",
+      "Profile": "Profile:",
+      "Equipped": "Equipped:",
+      "Mechanics": "Mechanics:",
+      "Active": "ON",
+      "Inactive": "OFF",
+      "Yes": "yes",
+      "No": "no",
+      "Ready": "Ready",
+      "HP": "HP",
+      "Hardness": "Hardness",
+      "BrokenThreshold": "Broken Threshold",
+      "PF2eAC": "PF2e AC bonus",
+      "DndAC": "dnd5e AC bonus",
+      "Block": "Shield Block",
+      "BlockReady": "available",
+      "BlockDisabled": "disabled for this item",
+      "BlockWorldDisabled": "disabled in world settings",
+      "BlockUnequipped": "equip the shield first",
+      "BlockNoActor": "only on an actor",
+      "BlockUnavailable": "reaction unavailable",
+      "Bash": "Shield Bash settings",
+      "BashDamage": "Damage",
+      "BashBonus": "Extra attack",
+      "BashProficiency": "Proficiency bonus"
+    },
+    "Menu": {
+      "Title": "Shield: {shield}",
+      "Stats": "Hardness {hardness}; HP {hp}/{maxHP}; BT {brokenThreshold}.",
+      "Equipped": "Shield is equipped.",
+      "NotEquipped": "Shield is not equipped: automatic block is unavailable.",
+      "block": "Block manually",
+      "repair": "Repair",
+      "bash": "Shield Bash",
+      "cover": "Take Cover",
+      "configure": "Configure",
+      "ButtonTooltip": "PF2e shield actions"
+    },
+    "Preset": {
+      "auto": "Auto-detect from name",
+      "buckler": "Buckler",
+      "wood": "Wooden Shield",
+      "steel": "Steel Shield",
+      "tower": "Tower Shield",
+      "custom": "No template"
+    },
+    "Common": {
+      "Cancel": "Cancel",
+      "Save": "Save"
+    },
+    "Notify": {
+      "PromptFailed": "The shield prompt could not be delivered. Damage will be applied without blocking.",
+      "Destroyed": "{shield} is destroyed.",
+      "Broken": "{shield} is broken and can no longer Shield Block.",
+      "CannotRepairDestroyed": "A destroyed shield cannot be repaired with the current world settings.",
+      "NoEquippedShield": "This actor has no equipped shield.",
+      "NoShield": "This actor has no shield.",
+      "CannotBlock": "This shield cannot Shield Block right now.",
+      "NotTowerShield": "Take Cover is only available for a tower shield.",
+      "Cover": "The shield grants another +{bonus} AC until the bearer’s next turn.",
+      "Saved": "Settings for {shield} saved.",
+      "WrongSystem": "This module requires the dnd5e system.",
+      "ConfigurationLocked": "The GM has disabled shield configuration for players.",
+      "AttackNotAllowed": "This shield cannot block the selected attack type. If the source is unknown, specify the attack type."
+    },
+    "Settings": {
+      "debugLogging": {
+        "Name": "Debug logging",
+        "Hint": "Write shield integration diagnostics to the browser console on this client. Disabled by default."
+      },
+      "midiIntegration": {
+        "Name": "Midi-QOL damage integration",
+        "Hint": "Offer Shield Block before Midi-QOL applies damage, including its damage cards."
+      },
+      "syncMidiReaction": {
+        "Name": "Share reactions with Midi-QOL",
+        "Hint": "Respect Midi-QOL's used reaction and record Shield Block there. Does not apply outside combat or with unlimited blocks."
+      },
+      "enabled": {
+        "Name": "Enable PF2e shield mechanics",
+        "Hint": "Completely enables or disables automatic Shield Block offers."
+      },
+      "promptMode": {
+        "Name": "Shield Block offer",
+        "Hint": "Ask shows the shield bearer a choice before damage; Automatic always blocks; Manual only disables the interceptor.",
+        "Ask": "Ask the owner",
+        "Automatic": "Block automatically",
+        "Manual": "Manual only"
+      },
+      "promptRecipient": {
+        "Name": "Offer recipient",
+        "Hint": "Choose the actor owner, active GM, or client applying damage.",
+        "Owner": "First active owner",
+        "GM": "Active GM",
+        "Applying": "Damage-applying client"
+      },
+      "blockLimit": {
+        "Name": "Reaction limit",
+        "Hint": "Until next turn approximates the PF2e reaction: after blocking, it returns at the start of the bearer’s next turn. There is no limit outside combat.",
+        "Turn": "Until bearer’s next turn",
+        "Round": "Once per round",
+        "Unlimited": "No limit"
+      },
+      "defaultPreset": {
+        "Name": "Preset for unidentified shields",
+        "Hint": "Used when a shield name does not contain buckler, wooden, steel, or tower."
+      },
+      "defaultHardness": {
+        "Name": "Custom-preset Hardness",
+        "Hint": "Used by a new custom shield profile."
+      },
+      "defaultHP": {
+        "Name": "Custom-preset HP",
+        "Hint": "Maximum HP used by a new custom shield profile."
+      },
+      "defaultBTPercent": {
+        "Name": "Custom-preset BT percent",
+        "Hint": "Broken Threshold as a percentage of maximum HP for a new custom profile."
+      },
+      "allowBrokenBlock": {
+        "Name": "Allow broken shields to block",
+        "Hint": "Off by default, as in PF2e."
+      },
+      "autoUnequipBroken": {
+        "Name": "Unequip broken shield",
+        "Hint": "Clears the dnd5e equipped checkbox at Broken Threshold, removing its native AC bonus."
+      },
+      "reequipAfterRepair": {
+        "Name": "Re-equip after repair",
+        "Hint": "Re-equips a shield when repair raises it above Broken Threshold."
+      },
+      "repairDestroyed": {
+        "Name": "Allow repair of destroyed shield",
+        "Hint": "Destroyed items normally cannot be repaired; enable this as a house rule."
+      },
+      "acIntegration": {
+        "Name": "AC bonus integration",
+        "Hint": "By default, the item's native dnd5e AC bonus is preserved. Sync can also be selected in an individual shield dialog.",
+        "Dnd": "Use native dnd5e AC",
+        "Sync": "Offer PF2e synchronization"
+      },
+      "towerCoverEnabled": {
+        "Name": "Tower-shield Take Cover",
+        "Hint": "Adds a Take Cover action for tower shields. It is not a Raise a Shield action."
+      },
+      "towerCoverBonus": {
+        "Name": "Extra Take Cover AC",
+        "Hint": "Added above the native dnd5e shield AC until the bearer’s next turn. PF2e default: +2."
+      },
+      "createChatCards": {
+        "Name": "Create chat cards",
+        "Hint": "Post a compact Shield Block and repair log to chat."
+      },
+      "allowPlayerConfiguration": {
+        "Name": "Allow players to configure shields",
+        "Hint": "When disabled, only GMs can configure shield mechanics. Blocking, repair and bash remain available."
+      },
+      "showIncomingDamage": {
+        "Name": "Show incoming damage in block prompt",
+        "Hint": "Reveal incoming and remaining damage to players before deciding. Hidden by default; GMs always see damage."
+      },
+      "damageSoundEnabled": {
+        "Name": "Play shield damage sound",
+        "Hint": "Broadcast the selected sound when the shield loses HP."
+      },
+      "damageSound": {
+        "Name": "Damage sound file",
+        "Hint": "Choose an audio file accessible to participants."
+      },
+      "damageSoundVolume": {
+        "Name": "Damage volume",
+        "Hint": "From 0 (silent) to 1 (100%)."
+      },
+      "breakSoundEnabled": {
+        "Name": "Play shield break sound",
+        "Hint": "Play on becoming broken or destroyed, instead of the damage sound."
+      },
+      "breakSound": {
+        "Name": "Break sound file",
+        "Hint": "Choose an audio file accessible to participants."
+      },
+      "breakSoundVolume": {
+        "Name": "Break volume",
+        "Hint": "From 0 (silent) to 1 (100%)."
+      },
+      "defaultBlockRanged": {
+        "Name": "Block ranged attacks — default",
+        "Hint": "Initial value for shields and templates without a saved value for this setting. Explicit individual values are not overwritten."
+      },
+      "defaultBlockSpellAttacks": {
+        "Name": "Block spell damage — default",
+        "Hint": "Default permission to block all spell damage, including saving throws and areas. Saved shield and template values are not overwritten."
+      },
+      "defaultMeleeOnly": {
+        "Name": "Block melee attacks only — default",
+        "Hint": "Initial value for shields and templates without a saved value for this setting. Explicit individual values are not overwritten."
+      },
+      "blockTimeout": {
+        "Name": "Shield Block decision time",
+        "Hint": "Countdown duration in seconds, default 15. Expiry declines Shield Block."
+      },
+      "blacklist": {
+        "Name": "Blacklist",
+        "Hint": "Choose a matching method and add a name or ID/UUID. Original names may be entered as [Magic Missile] or Magic Missile. Names are matched exactly, ignoring case, and are never linked to guessed items. Dropped items use their compendium source UUID when available. Full names including bracketed originals are retained for display. Additions and removals only apply after Save."
+      },
+      "requireMagicalShield": {
+        "Name": "Only magical shields can block spell damage",
+        "Hint": "When enabled, shields without the Magical (mgc) property cannot block spell damage and their spell-block control is disabled. Templates cannot bypass this rule. Disabled by default."
+      },
+      "defaultMagicalSpellBlock": {
+        "Name": "Spell damage blocking for magical shields — default",
+        "Hint": "Used when the magical-shield restriction is enabled and neither the shield nor its template specifies a value. Enabled by default. Explicit saved values take precedence."
+      }
+    },
+    "Templates": {
+      "Title": "Shield templates",
+      "Name": "Template name",
+      "New": "Create",
+      "Edit": "Edit",
+      "Delete": "Delete",
+      "ConfirmDelete": "Delete template? Existing shields retain their statistics.",
+      "Hint": "Create templates with Hardness, HP, Broken Threshold and AC. Select them in item configuration. Template edits do not overwrite existing shields.",
+      "Invalid": "Enter a name and nonnegative integers. HP must be at least 1; Broken Threshold cannot exceed HP."
+    },
+    "AttackKind": {
+      "unknown": "Unknown",
+      "mwak": "Melee weapon attack",
+      "rwak": "Ranged weapon attack",
+      "msak": "Melee spell attack",
+      "rsak": "Ranged spell attack",
+      "other": "Non-spell damage without an attack (effect, saving throw)",
+      "spell": "Spell without an attack roll (save, automatic damage)"
+    },
+    "Blacklist": {
+      "Title": "Blacklist",
+      "Hint": "Choose a matching method and add a name or ID/UUID. Original names may be entered as [Magic Missile] or Magic Missile. Names are matched exactly, ignoring case, and are never linked to guessed items. Dropped items use their compendium source UUID when available. Full names including bracketed originals are retained for display. Additions and removals only apply after Save.",
+      "Entries": "Items and spells that cannot be blocked",
+      "DropFailed": "Could not read the dropped item.",
+      "ManualRejected": "Specify a damage source that is not blacklisted.",
+      "Search": "Search by name or ID",
+      "Count": "{shown} / {total}",
+      "Name": "Name",
+      "Method": "Match",
+      "ByName": "By name",
+      "ByID": "By ID",
+      "ByUUID": "By UUID",
+      "ByReference": "By ID / UUID",
+      "Reference": "Show ID / UUID",
+      "AddPlaceholder": "Name or ID / UUID",
+      "Add": "Add",
+      "Delete": "Remove",
+      "Remove": "Remove: {name}",
+      "DropHere": "Drop an item here",
+      "Empty": "The blacklist is empty",
+      "NoResults": "No matching entries",
+      "Help": "How the blacklist works"
+    },
+    "SettingsUI": {
+      "Title": "PF2e Shield Settings",
+      "Open": "Open shield settings",
+      "MenuHint": "Block rules, durability, templates, blacklist, sounds and integrations in one window.",
+      "Search": "Search all sections…",
+      "ScopeWorld": "World settings · Game Master",
+      "ScopeClient": "Settings for this device",
+      "SaveHint": "Changes apply after saving.",
+      "Save": "Save changes",
+      "Cancel": "Cancel",
+      "Reset": "Reset section",
+      "Clean": "No changes",
+      "Dirty": "Unsaved changes: {count}",
+      "Working": "Please wait…",
+      "NoResults": "No matches. Try another name or a word from the description.",
+      "SearchCount": "Matches found: {count}",
+      "TemplatesHint": "Create templates with durability, block rules and shield bash settings.",
+      "NewTemplate": "Create template",
+      "EmptyTemplates": "No custom templates yet.",
+      "Edit": "Edit",
+      "Delete": "Delete",
+      "DraftHint": "Applies with the other changes when you click Save changes.",
+      "BlacklistHint": "Items and spells on this list cannot be blocked. Name rules match exactly and never link to a guessed item.",
+      "File": "Choose audio file",
+      "Device": "This device only",
+      "Count": "Count",
+      "Results": "Results",
+      "Unavailable": "Unavailable template",
+      "Saved": "Shield settings saved.",
+      "Invalid": "Check “{name}”: the value is outside its allowed range or choices.",
+      "Permission": "You cannot change “{name}”.",
+      "Conflict": "“{name}” changed in another window or by another GM. Close and reopen this window to load current values.",
+      "Busy": "Wait for the current operation to finish.",
+      "SaveError": "Could not complete the operation: {message}. Unsaved changes remain in the window.",
+      "UnsavedTitle": "Unsaved changes",
+      "Unsaved": "Close this window and discard unsaved changes? Settings already saved will remain unchanged.",
+      "Sections": {
+        "main": "General",
+        "rules": "Block rules",
+        "prompt": "Prompt & chat",
+        "shields": "Shields & templates",
+        "durability": "Durability & AC",
+        "blacklist": "Blacklist",
+        "sound": "Sounds",
+        "integrations": "Integrations"
+      },
+      "Groups": {
+        "general": "General rules",
+        "attacks": "Eligible damage",
+        "magic": "Magical shields",
+        "prompt": "Block prompt",
+        "defaults": "Default values",
+        "durability": "Breaking & repair",
+        "armor": "Armor & cover",
+        "damage": "Shield damage",
+        "break": "Shield breaking",
+        "integrations": "Automation & diagnostics"
+      },
+      "Descriptions": {
+        "main": "Module behavior, player permissions and reaction limits.",
+        "rules": "Default values for shields. The Magical requirement applies to all shields and takes precedence over template permissions.",
+        "prompt": "Configure the block prompt, damage visibility and result messages.",
+        "shields": "Choose initial shield values and manage custom templates. Editing a template does not overwrite existing shields.",
+        "durability": "Configure broken shields, repair and shield defenses.",
+        "blacklist": "Block exclusions by ID, UUID or original name.",
+        "sound": "Choose separate files and volumes for damage and breaking. Volume ranges from 0 to 1.",
+        "integrations": "Coordinate blocking with Midi-QOL. Diagnostic logging applies only to your device."
+      }
+    }
+  }
+}

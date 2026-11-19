@@ -1,0 +1,368 @@
+.pf2e-shield-action-mechanic-from-dnd-card header,
+.pf2e-shield-action-mechanic-from-dnd-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-card header img,
+.pf2e-shield-action-mechanic-from-dnd-menu img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border: 0;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-card dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.15rem 0.6rem;
+  margin: 0.5rem 0 0;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-card dl div {
+  display: contents;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-card dt {
+  font-weight: 600;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-card dd {
+  margin: 0;
+  text-align: right;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-card .status {
+  font-weight: 700;
+  margin: 0.5rem 0 0;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-card .broken {
+  color: #b35c00;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-card .destroyed {
+  color: #a30000;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-config fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin: 0.65rem 0;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-config fieldset legend {
+  grid-column: 1 / -1;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-config label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-config label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  grid-column: 1 / -1;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid var(--color-border-light-primary, #8b7a5d);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-cool-5, #252525) 7%, transparent);
+  font-size: var(--font-size-13, 13px);
+  color: inherit;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status > header,
+.pf2e-shield-action-mechanic-from-dnd-status .summary,
+.pf2e-shield-action-mechanic-from-dnd-status .metrics,
+.pf2e-shield-action-mechanic-from-dnd-status .bash-details {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status > header {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status > header i {
+  color: var(--color-text-dark-5, #7a5b22);
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .status {
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  color: white;
+  font-weight: 700;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .status.ready {
+  background: #3d7540;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .status.broken {
+  background: #a45d16;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .status.destroyed {
+  background: #a12929;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .summary {
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+  color: inherit;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .metric {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--color-border-light-secondary, #bbb);
+  border-radius: 3px;
+  text-align: center;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .metric span,
+.pf2e-shield-action-mechanic-from-dnd-status .metric b {
+  display: block;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .metric span {
+  color: inherit;
+  opacity: 0.85;
+  font-size: var(--font-size-11, 11px);
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .metric.block {
+  grid-column: 1 / -1;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .metric.block b {
+  line-height: 1.15;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .hp-bar {
+  height: 0.3rem;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .hp-bar i {
+  display: block;
+  height: 100%;
+  background: #3d7540;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status details {
+  margin-top: 0.5rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .bash-details {
+  flex-direction: column;
+  margin-top: 0.35rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status footer {
+  margin-top: 0.55rem;
+  text-align: right;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status footer button {
+  width: auto;
+  padding: 0.2rem 0.45rem;
+  line-height: 1.2;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-sheet-tab {
+  display: none;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0.5rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-sheet-tab.active {
+  display: block;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .bash-details {
+  overflow-wrap: anywhere;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .hp-bar.broken i {
+  background: #c67d2d;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .hp-bar.destroyed i {
+  background: #b63232;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-bottom: 0.6rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border-light-primary, #8b7a5d);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-overview button {
+  flex: 0 0 auto;
+  width: auto;
+  margin-inline-start: auto;
+}
+
+nav.pf2e-shield-action-mechanic-from-dnd-tabs {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: min-content;
+  row-gap: 0.4rem;
+}
+
+.pf2e-shield-action-mechanic-from-dnd-status .mechanics-state { padding: 1px 5px; border-radius: 3px; color: #fff; }
+.pf2e-shield-action-mechanic-from-dnd-status .mechanics-state.ready { background: #286638; }
+.pf2e-shield-action-mechanic-from-dnd-status .mechanics-state.destroyed { background: #942b2b; }
+
+/* Читаемый шрифт карточки независимо от декоративного шрифта системы. */
+.pf2e-shield-action-mechanic-from-dnd-card dl,
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card dl dt,
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card dl dd { font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.45; letter-spacing: normal; text-transform: none; text-shadow: none; }
+.pf2e-shield-action-mechanic-from-dnd-card dl { grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; }
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card dl dt { font-weight: 500; }
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card dl dd { font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* Столбцы занимают ширину содержимого, а не противоположные края карточки. */
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card .shield-results {
+  width: auto;
+  max-width: 100%;
+  margin: 0.5rem 0 0.65rem;
+  table-layout: auto;
+  border-collapse: collapse;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card .shield-results :is(th, td) {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+  color: inherit;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card .shield-results th { text-align: left; }
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card .shield-results td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card .shield-results tr { background: transparent; }
+.chat-message .pf2e-shield-action-mechanic-from-dnd-card .shield-results tr:nth-child(odd) { background: color-mix(in srgb, currentColor 5%, transparent); }
+.pf2e-shield-action-mechanic-from-dnd-card .shield-durability { width: 260px; max-width: 100%; font: 12px/1.4 Arial, Helvetica, sans-serif; --durability-color: #397c44; }
+.pf2e-shield-action-mechanic-from-dnd-card .shield-durability.broken { --durability-color: #b06b13; color: inherit; }
+.pf2e-shield-action-mechanic-from-dnd-card .shield-durability.destroyed { --durability-color: #b23b36; color: inherit; }
+.pf2e-shield-action-mechanic-from-dnd-card .durability-label { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin-bottom: 0.25rem; }
+.pf2e-shield-action-mechanic-from-dnd-card .durability-track { position: relative; height: 10px; overflow: hidden; border-radius: 3px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: color-mix(in srgb, var(--durability-color) 15%, transparent); }
+.pf2e-shield-action-mechanic-from-dnd-card .durability-fill { display: block; height: 100%; background: var(--durability-color); }
+.pf2e-shield-action-mechanic-from-dnd-card .durability-threshold { position: absolute; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: #fff; box-shadow: 0 0 0 1px #222; }
+.pf2e-shield-action-mechanic-from-dnd-card .durability-legend { margin-top: 0.2rem; opacity: 0.85; }
+
+/* Компактные диалоги с переносом длинных имён и пояснений. */
+.application.pf2e-shield-action-mechanic-from-dnd-block-dialog,
+.application.pf2e-shield-action-mechanic-from-dnd-templates-dialog {
+  max-width: calc(100vw - 24px);
+}
+.pf2e-shield-action-mechanic-from-dnd-templates-dialog .window-content,
+.pf2e-shield-action-mechanic-from-dnd-templates-dialog form,
+.pf2e-shield-action-mechanic-from-dnd-templates-dialog select { min-width: 0; }
+.pf2e-shield-action-mechanic-from-dnd-templates-dialog p { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+/* Редактор шаблона ограничен отдельно от меню выбора шаблонов. */
+.application.pf2e-shield-action-mechanic-from-dnd-template-editor {
+  min-width: 0;
+  max-width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+}
+.pf2e-shield-action-mechanic-from-dnd-template-editor .window-content {
+  min-height: 0;
+  overflow-y: auto;
+}
+.pf2e-shield-action-mechanic-from-dnd-template-editor .pf2e-shield-action-mechanic-from-dnd-config {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.pf2e-shield-action-mechanic-from-dnd-template-editor .pf2e-shield-action-mechanic-from-dnd-config fieldset {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pf2e-shield-action-mechanic-from-dnd-prompt { display: grid; gap: 0.65rem; font: 13px/1.45 Arial, Helvetica, sans-serif; }
+.pf2e-shield-action-mechanic-from-dnd-prompt p { margin: 0; overflow-wrap: anywhere; }
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-timer { text-align: center; font-variant-numeric: tabular-nums; }
+/* Таблица блэклиста: изменения остаются черновиком до сохранения. */
+.application.pf2e-shield-action-mechanic-from-dnd-blacklist-dialog {
+  min-width: 0; max-width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+}
+.pf2e-shield-action-mechanic-from-dnd-blacklist-dialog .window-content { min-height: 0; overflow-y: auto; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist { display: grid; gap: 0.7rem; min-width: 0; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-toolbar { display: flex; align-items: center; gap: 0.6rem; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist [data-blacklist-count] { white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0.8; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist input { min-width: 0; width: 100%; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-add { display: grid; grid-template-columns: auto minmax(0, 1fr) 32px; gap: 0.4rem; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist select { min-width: 0; max-width: 140px; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist button { margin: 0; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-drop { padding: 0.9rem; text-align: center; border: 1px dashed var(--color-border-light-primary, #9c896c); border-radius: 5px; background: color-mix(in srgb, currentColor 4%, transparent); }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-drop.drag-over { outline: 2px solid var(--color-border-highlight, #d6aa63); background: color-mix(in srgb, currentColor 12%, transparent); }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-table-scroll { max-height: 310px; overflow-y: auto; min-width: 0; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist table { width: 100%; table-layout: fixed; margin: 0; border-collapse: collapse; font: inherit; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist th { text-align: left; font-size: 12px; font-weight: 600; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist th:nth-child(2) { width: 110px; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist th:last-child { width: 36px; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist td, .pf2e-shield-action-mechanic-from-dnd-blacklist th { padding: 0.5rem 0.35rem; vertical-align: middle; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-item { display: flex; align-items: center; gap: 0.5rem; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-item > img { width: 28px; height: 28px; flex: 0 0 28px; object-fit: cover; border: 0; border-radius: 4px; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-item > i { width: 28px; flex: 0 0 28px; text-align: center; opacity: 0.65; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-item > div { min-width: 0; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-name { overflow-wrap: anywhere; font-weight: 600; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-method { font-size: 11px; opacity: 0.8; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-remove { width: 28px; height: 28px; padding: 0; border-color: transparent; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist details { font-size: 11px; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist summary { cursor: pointer; opacity: 0.8; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist code { font-size: 10px; overflow-wrap: anywhere; white-space: normal; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-empty { text-align: center; padding: 1.5rem 0.5rem; opacity: 0.7; }
+.pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-help p { line-height: 1.45; }
+@media (max-width: 480px) {
+  .pf2e-shield-action-mechanic-from-dnd-blacklist .blacklist-add { grid-template-columns: minmax(0, 1fr) 32px; }
+  .pf2e-shield-action-mechanic-from-dnd-blacklist select { grid-column: 1 / -1; max-width: 100%; }
+}
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-bearer { font-weight: 600; opacity: 0.8; }
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-incoming { font-size: 16px; font-weight: 700; }
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-shield { padding: 0.65rem; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 5px; background: color-mix(in srgb, currentColor 4%, transparent); }
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-question { font-weight: 600; margin-bottom: 0.6rem; }
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-stats > div { display: flex; flex-direction: column; gap: 0.15rem; }
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-stats span { font-size: 12px; opacity: 0.8; }
+.pf2e-shield-action-mechanic-from-dnd-prompt .block-stats strong { font-size: 15px; font-variant-numeric: tabular-nums; }

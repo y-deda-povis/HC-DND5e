@@ -1,0 +1,17 @@
+{
+  "name": "pf2e-shield-action-mechanic-from-dnd",
+  "version": "1.6.2",
+  "private": true,
+  "type": "module",
+  "author": "y_deda_povis",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:logic": "node --test tests/integration.test.mjs",
+    "check": "node --check scripts/shield-mechanic.mjs && node --check scripts/settings-model.mjs && node --check scripts/settings-window.mjs"
+  },
+  "devDependencies": {
+    "handlebars": "4.7.10",
+    "linkedom": "0.18.15"
+  }
+}
