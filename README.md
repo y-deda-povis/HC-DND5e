@@ -1,10 +1,7 @@
-![Foundry](https://img.shields.io/badge/Foundry-v14%2B-1682c4?style=flat-square&labelColor=444444)
-![Latest Release](https://img.shields.io/github/v/release/USERNAME/REPOSITORY?label=Latest%20release&color=1682c4&labelColor=444444&style=flat-square)
-![DnD5e](https://img.shields.io/badge/Dnd5e-v6.0.x-1682c4?style=flat-square&labelColor=444444)
 # Hardness & Cover: D&D 5e
-
-**1.6.1** · **y_deda_povis** · MIT
-
+![Foundry](https://img.shields.io/badge/Foundry-v14%2B-1682c4?style=flat-square&labelColor=444444)
+![DnD5e](https://img.shields.io/badge/DnD5e-v6.0.x+-1682c4?style=flat-square&labelColor=444444)
+![Latest Release](https://img.shields.io/github/v/release/y-deda-povis/HC-DND5e?label=Latest%20release&color=1682c4&labelColor=444444&style=flat-square)
 ## Новое в 1.6.1
 
 Исправлены служебные ключи вместо текста в выпадающих списках нового меню. Подписи переводятся при показе окна, после загрузки локализации Foundry. Исправление охватывает предложение блока, получателя, ограничение реакции, профиль щита и интеграцию КД. Имена пользовательских шаблонов остаются без изменений; сохранённые значения не меняются.
