@@ -1,4 +1,7 @@
-# HC-DND5e
+![Foundry](https://img.shields.io/badge/Foundry-v14%2B-1682c4?style=flat-square&labelColor=444444)
+![Latest Release](https://img.shields.io/github/v/release/USERNAME/REPOSITORY?label=Latest%20release&color=1682c4&labelColor=444444&style=flat-square)
+![DnD5e](https://img.shields.io/badge/Dnd5e-v6.0.x-1682c4?style=flat-square&labelColor=444444)
+# Hardness & Cover: D&D 5e
 
 **1.6.1** · **y_deda_povis** · MIT
 
