@@ -658,7 +658,13 @@ test('tower cover uses dnd5e 6 system.changes and touches only module-owned effe
 
 test('manifest, bilingual localization and debug defaults meet release requirements', () => {
   const manifest=JSON.parse(readFileSync(new URL('module.json',root),'utf8'));
+  const packageJson=JSON.parse(readFileSync(new URL('package.json',root),'utf8'));
+  const packageLock=JSON.parse(readFileSync(new URL('package-lock.json',root),'utf8'));
   assert.equal(manifest.id,'hc-dnd5e');
+  assert.equal(manifest.version,'1.6.3');
+  assert.equal(packageJson.version,manifest.version);
+  assert.equal(packageLock.version,manifest.version);
+  assert.equal(packageLock.packages[''].version,manifest.version);
   assert.equal(manifest.url,'https://github.com/y-deda-povis/HC-DND5e');
   assert.equal(manifest.manifest,'https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json');
   assert.equal(manifest.download,'https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/hc-dnd5e.zip');

@@ -2,6 +2,10 @@
 ![Foundry](https://img.shields.io/badge/Foundry-v14%2B-1682c4?style=flat-square&labelColor=444444)
 ![DnD5e](https://img.shields.io/badge/DnD5e-v6.0.x+-1682c4?style=flat-square&labelColor=444444)
 ![Latest Release](https://img.shields.io/github/v/release/y-deda-povis/HC-DND5e?label=Latest%20release&color=1682c4&labelColor=444444&style=flat-square)
+## Новое в 1.6.3
+
+ID модуля: `hc-dnd5e`; каталог установки должен называться так же. Манифест содержит ссылки на репозиторий и установку. Для перехода со старого ID `pf2e-shield-action-mechanic-from-dnd` Foundry создаёт новый модуль, старые настройки и флаги щитов автоматически не переносятся.
+
 ## Новое в 1.6.1
 
 Исправлены служебные ключи вместо текста в выпадающих списках нового меню. Подписи переводятся при показе окна, после загрузки локализации Foundry. Исправление охватывает предложение блока, получателя, ограничение реакции, профиль щита и интеграцию КД. Имена пользовательских шаблонов остаются без изменений; сохранённые значения не меняются.
