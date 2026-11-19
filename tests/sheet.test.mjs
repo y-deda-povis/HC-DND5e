@@ -6,7 +6,7 @@ import { parseHTML } from 'linkedom';
 import Handlebars from 'handlebars';
 
 const base = new URL('../', import.meta.url);
-const id = 'pf2e-shield-action-mechanic-from-dnd';
+const id = 'hc-dnd5e';
 const source = readFileSync(new URL('scripts/shield-mechanic.mjs', base), 'utf8');
 const template = Handlebars.compile(readFileSync(new URL('templates/shield-tab.hbs', base), 'utf8'));
 const messages = JSON.parse(readFileSync(new URL('lang/ru.json', base), 'utf8'));

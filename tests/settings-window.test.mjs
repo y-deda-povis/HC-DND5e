@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {registerSettingsWindow} from '../scripts/settings-window.mjs';
 import {SETTING_KEYS} from '../scripts/settings-model.mjs';
 import {fixture} from './helpers/settings-fixture.mjs';
-const ID='pf2e-shield-action-mechanic-from-dnd';
+const ID='hc-dnd5e';
 
 test('all settings are covered; registration leaves one menu and preserves existing values',()=>{
  const f=fixture();f.values.blockTimeout=41;registerSettingsWindow();

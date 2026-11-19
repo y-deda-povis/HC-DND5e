@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
 
-const id = 'pf2e-shield-action-mechanic-from-dnd';
+const id = 'hc-dnd5e';
 const root = new URL('../', import.meta.url);
 const source = readFileSync(new URL('scripts/shield-mechanic.mjs', root), 'utf8');
 
@@ -658,6 +658,10 @@ test('tower cover uses dnd5e 6 system.changes and touches only module-owned effe
 
 test('manifest, bilingual localization and debug defaults meet release requirements', () => {
   const manifest=JSON.parse(readFileSync(new URL('module.json',root),'utf8'));
+  assert.equal(manifest.id,'hc-dnd5e');
+  assert.equal(manifest.url,'https://github.com/y-deda-povis/HC-DND5e');
+  assert.equal(manifest.manifest,'https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json');
+  assert.equal(manifest.download,'https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/hc-dnd5e.zip');
   assert.equal(manifest.authors[0].name,'y_deda_povis');
   assert.doesNotMatch(JSON.stringify(manifest),/"maximum"/);
   const keys = obj => Object.entries(obj).flatMap(([key,value])=>typeof value==='object'?keys(value).map(k=>`${key}.${k}`):[key]).sort();

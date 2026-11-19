@@ -1,11 +1,11 @@
 {
-  "id": "pf2e-shield-action-mechanic-from-dnd",
+  "id": "hc-dnd5e",
   "title": "Hardness & Cover: D&D 5e",
   "description": "PF2e-style Shield Block, Hardness, shield Hit Points, Broken Threshold, repair, tower-shield cover, and shield bashes for D&D5e.",
   "version": "1.6.2",
   "authors": [
     {
-      "name": "y_deda_povis"
+      "name": "y_deda_povis",
       "url": "https://github.com/y-deda-povis"
     }
   ],
@@ -51,5 +51,8 @@
       "path": "lang/en.json"
     }
   ],
-  "socket": true
+  "socket": true,
+  "url": "https://github.com/y-deda-povis/HC-DND5e",
+  "manifest": "https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json",
+  "download": "https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/hc-dnd5e.zip"
 }

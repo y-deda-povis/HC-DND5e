@@ -1,6 +1,6 @@
 import {SettingsDraft, SETTINGS_SECTIONS, SETTING_KEYS} from './settings-model.mjs';
 
-const ID='pf2e-shield-action-mechanic-from-dnd';
+const ID='hc-dnd5e';
 const text=(key,data)=>data?game.i18n.format(`${ID}.${key}`,data):game.i18n.localize(`${ID}.${key}`);
 const normalize=value=>String(value??'').toLocaleLowerCase().replaceAll('ё','е').trim();
 
