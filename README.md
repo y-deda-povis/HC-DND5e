@@ -78,6 +78,10 @@ Hardness & Cover позволяет адаптировать механики п
 
 <img width="914" height="984" alt="image" src="https://github.com/user-attachments/assets/4de20ae6-e180-481c-8f5f-12cdbf089577" />
 
+Для быстрой настройки имеющегося щита нажмите по нему ПКМ, Изменить, и увидите кнопку Настроить в окне щита
+
+<img width="618" height="567" alt="image" src="https://github.com/user-attachments/assets/418e106d-e240-4dd4-b2e8-f2be9f48ec9b" />
+
 
 ## 🔗 Совместимость
 
@@ -199,6 +203,8 @@ Available configuration options include:
 - Macros for controlling Shield Block availability.
 
 The **As Intended** preset provides a ready-to-play configuration that can be further customized to suit your preferences.
+
+To quickly configure an existing shield, right‑click it, select “Edit,” and you’ll see the “Configure” button in the shield window.
 
 ## 🔗 Compatibility
 
