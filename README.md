@@ -63,7 +63,7 @@
 
 Для ручной установки распакуйте папку `hc-dnd5e` из релизного ZIP в `Data/modules/` и перезапустите Foundry. При переходе со сборки разработки с номером выше 1.0.0 используйте ручную установку и сохраните имя папки `hc-dnd5e`. [Релизы](https://github.com/y-deda-povis/HC-DND5e/releases)
 
-Автор — **y_deda_povis**. [Лицензия MIT](LICENSE) · [История изменений](CHANGELOG.md)
+Автор — **y_deda_povis**. [GNU GENERAL PUBLIC LICENSE Version 3](LICENSE) · [История изменений](CHANGELOG.md)
 
 ## English
 
@@ -106,4 +106,4 @@ Versions used as integration targets for Foundry VTT 14.370 and D&D 5e 6.1.1.
 
 To install manually, extract the `hc-dnd5e` folder from the release ZIP into `Data/modules/` and restart Foundry. When moving from a development build numbered above 1.0.0, install manually and keep the `hc-dnd5e` folder name. [Releases](https://github.com/y-deda-povis/HC-DND5e/releases)
 
-Author — **y_deda_povis**. [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
+Author — **y_deda_povis**. [GNU GENERAL PUBLIC LICENSE Version 3](LICENSE) · [Changelog](CHANGELOG.md)
