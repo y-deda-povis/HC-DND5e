@@ -1,5 +1,5 @@
 /* Изолированная тема карточек: не изменяет оформление листов, чата и сторонних модулей. */
-.application.pf2e-shield-action-mechanic-from-dnd-settings {
+.application.hc-dnd5e-settings {
   --shield-bg:#19191d; --shield-side:#222126; --shield-card:#232125; --shield-field:#302d32;
   --shield-line:#49413f; --shield-text:#eee9e4; --shield-muted:#c1b6ae; --shield-accent:#dab779;
   --color-text-primary:var(--shield-text); --color-text-secondary:var(--shield-muted);
@@ -8,80 +8,80 @@
   background:var(--shield-bg); color:var(--shield-text); border:1px solid var(--shield-line); border-radius:9px;
   font-family:var(--font-body,'Signika',sans-serif); font-size:14px;
 }
-.pf2e-shield-action-mechanic-from-dnd-settings .window-header {background:var(--shield-side);border-bottom:1px solid var(--shield-line);color:var(--shield-text)}
-.pf2e-shield-action-mechanic-from-dnd-settings .window-content {padding:0;overflow:hidden;background:var(--shield-bg);color:var(--shield-text)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-layout {display:flex;flex-direction:column;flex:1;min-height:0;height:100%;overflow:hidden}
-.pf2e-shield-action-mechanic-from-dnd-settings [hidden] {display:none!important}
-.pf2e-shield-action-mechanic-from-dnd-settings :is(h2,h3,p) {margin:0;text-shadow:none;color:inherit;font-family:inherit}
-.pf2e-shield-action-mechanic-from-dnd-settings h2 {font-size:21px;font-weight:650;border:0}
-.pf2e-shield-action-mechanic-from-dnd-settings h3 {font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--shield-accent);border:0;margin-bottom:6px}
+.hc-dnd5e-settings .window-header {background:var(--shield-side);border-bottom:1px solid var(--shield-line);color:var(--shield-text)}
+.hc-dnd5e-settings .window-content {padding:0;overflow:hidden;background:var(--shield-bg);color:var(--shield-text)}
+.hc-dnd5e-settings .shield-settings-layout {display:flex;flex-direction:column;flex:1;min-height:0;height:100%;overflow:hidden}
+.hc-dnd5e-settings [hidden] {display:none!important}
+.hc-dnd5e-settings :is(h2,h3,p) {margin:0;text-shadow:none;color:inherit;font-family:inherit}
+.hc-dnd5e-settings h2 {font-size:21px;font-weight:650;border:0}
+.hc-dnd5e-settings h3 {font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--shield-accent);border:0;margin-bottom:6px}
 /* Стили кнопок ограничены содержимым окна: не переопределяем Font Awesome в заголовке Foundry. */
-.pf2e-shield-action-mechanic-from-dnd-settings .window-content button {height:auto;min-height:32px;width:auto;flex:none;padding:7px 11px;line-height:1.35;border:1px solid var(--shield-line);border-radius:5px;background:var(--shield-field);color:var(--shield-text);font:inherit;box-shadow:none;text-shadow:none}
-.pf2e-shield-action-mechanic-from-dnd-settings .window-content button:hover {border-color:var(--shield-accent);background:#3b3330}
-.pf2e-shield-action-mechanic-from-dnd-settings .window-content button:disabled {opacity:.5;cursor:default}
-.pf2e-shield-action-mechanic-from-dnd-settings .window-content :is(button,input,select):focus-visible {outline:2px solid var(--shield-accent);outline-offset:2px;box-shadow:none}
-.pf2e-shield-action-mechanic-from-dnd-settings :is(input:not([type=checkbox]),select) {width:100%;min-width:0;height:34px;padding:6px 9px;border:1px solid var(--shield-line);border-radius:5px;background:var(--shield-field);color:var(--shield-text);font:inherit;box-shadow:none}
-.pf2e-shield-action-mechanic-from-dnd-settings option {background:var(--shield-field);color:var(--shield-text)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-hint {font-size:12px;line-height:1.45;color:var(--shield-muted);font-weight:400;overflow-wrap:anywhere}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-toolbar {display:flex;gap:16px;align-items:center;padding:12px 16px;background:var(--shield-side);border-bottom:1px solid var(--shield-line)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-search {position:relative;flex:1}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-search i {position:absolute;left:11px;top:10px;color:var(--shield-accent)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-search input {padding-left:33px}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-toolbar>.shield-hint {font-size:11px;max-width:190px}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-workspace {display:grid;grid-template-columns:182px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-nav {display:flex;flex-direction:column;gap:5px;background:var(--shield-side);padding:12px 9px;border-right:1px solid var(--shield-line);overflow-y:auto}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-nav button {display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:40px;text-align:left;font-size:13px;padding:9px;background:transparent;border-color:transparent;color:var(--shield-muted)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-nav i {color:var(--shield-accent);width:18px;text-align:center}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-nav button.active {background:#38312b;border-color:var(--shield-accent);color:var(--shield-text)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-main {overflow:auto;min-width:0;padding:18px;scrollbar-color:var(--shield-line) transparent}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-heading {display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-reset {font-size:11px;background:transparent;min-height:26px;padding:5px 8px;color:var(--shield-muted)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-card {background:var(--shield-card);border:1px solid var(--shield-line);border-radius:8px;padding:12px 14px 4px;margin:12px 0}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-setting-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--shield-line)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-setting-row:last-child {border-bottom:0}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-setting-row label {display:block;font-size:13px;font-weight:600;line-height:1.4;cursor:pointer}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-setting-row .shield-hint {margin-top:5px}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-setting-stacked {grid-template-columns:minmax(0,1fr);gap:9px}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-setting-row input[type=number] {width:78px;text-align:center}
-.pf2e-shield-action-mechanic-from-dnd-settings input.shield-toggle {appearance:none;position:relative;width:34px;height:20px;margin:0;border:1px solid #716a68;border-radius:20px;background:#625b5a;cursor:pointer;flex:none;transform:none}
-.pf2e-shield-action-mechanic-from-dnd-settings input.shield-toggle:before {content:'';position:absolute;width:12px;height:12px;left:3px;top:3px;background:#ece6df;border:0;border-radius:50%;margin:0;transform:none}
-.pf2e-shield-action-mechanic-from-dnd-settings input.shield-toggle:after {display:none}
-.pf2e-shield-action-mechanic-from-dnd-settings input.shield-toggle:checked {background:var(--shield-accent);border-color:var(--shield-accent)}
-.pf2e-shield-action-mechanic-from-dnd-settings input.shield-toggle:checked:before {left:17px;background:#27201c}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-device {display:inline-block;font-size:10px;color:var(--shield-accent);margin-top:5px;border:1px solid var(--shield-line);padding:2px 5px;border-radius:4px}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-footer {display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--shield-side);border-top:1px solid var(--shield-line);flex:none;margin:0}
-.pf2e-shield-action-mechanic-from-dnd-settings [data-draft-status] {margin-right:auto;color:var(--shield-muted);font-size:11px}
-.pf2e-shield-action-mechanic-from-dnd-settings [data-save] {background:var(--shield-accent);border-color:var(--shield-accent);color:#241c13;font-weight:600}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-file-field {display:flex;gap:6px}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-template-row {display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--shield-line)}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-template-row span {flex:1;overflow-wrap:anywhere}
-.pf2e-shield-action-mechanic-from-dnd-settings [data-template-new] {margin:12px 0}
-.pf2e-shield-action-mechanic-from-dnd-settings .shield-draft-note {font-size:11px;color:var(--shield-accent);padding:10px 0}
-.pf2e-shield-action-mechanic-from-dnd-settings :is(.blacklist-toolbar,.blacklist-add) {display:flex;align-items:center;gap:8px;margin:12px 0}
-.pf2e-shield-action-mechanic-from-dnd-settings [data-blacklist-count] {font-size:11px;white-space:nowrap;color:var(--shield-muted)}
-.pf2e-shield-action-mechanic-from-dnd-settings .blacklist-add select {width:145px;flex:none}
-.pf2e-shield-action-mechanic-from-dnd-settings .blacklist-drop {border:1px dashed var(--shield-accent);border-radius:6px;background:var(--shield-side);color:var(--shield-accent);padding:18px 12px;text-align:center;margin:12px 0}
-.pf2e-shield-action-mechanic-from-dnd-settings .drag-over .blacklist-drop {background:#473a28;outline:2px solid var(--shield-accent)}
-.pf2e-shield-action-mechanic-from-dnd-settings table {width:100%;border-collapse:collapse;background:transparent;border:0;margin:12px 0;font-family:inherit;font-size:12px}
-.pf2e-shield-action-mechanic-from-dnd-settings :is(th,td) {padding:9px 6px;text-align:left;border-bottom:1px solid var(--shield-line);color:var(--shield-text);font-weight:400;background:transparent;vertical-align:middle}
-.pf2e-shield-action-mechanic-from-dnd-settings thead {background:var(--shield-side);border:0;text-shadow:none}
-.pf2e-shield-action-mechanic-from-dnd-settings th {color:var(--shield-muted);font-size:11px}
-.pf2e-shield-action-mechanic-from-dnd-settings tr:nth-child(even) {background:transparent}
-.pf2e-shield-action-mechanic-from-dnd-settings .blacklist-item {display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;min-width:0}
-.pf2e-shield-action-mechanic-from-dnd-settings .blacklist-item>img {width:32px;height:32px;object-fit:cover;border:1px solid var(--shield-line);border-radius:4px;flex:none}
-.pf2e-shield-action-mechanic-from-dnd-settings .blacklist-item>i {width:32px;flex:none;text-align:center;color:var(--shield-muted)}
-.pf2e-shield-action-mechanic-from-dnd-settings .blacklist-method {display:inline-block;color:var(--shield-muted);font-size:10px;border:1px solid var(--shield-line);border-radius:4px;padding:3px 5px}
-.pf2e-shield-action-mechanic-from-dnd-settings .blacklist-item code {font-size:10px;word-break:break-all;background:transparent;color:var(--shield-muted)}
-.pf2e-shield-action-mechanic-from-dnd-settings details {font-size:11px;color:var(--shield-muted);padding:5px 0}
-.pf2e-shield-action-mechanic-from-dnd-settings summary {cursor:pointer}
+.hc-dnd5e-settings .window-content button {height:auto;min-height:32px;width:auto;flex:none;padding:7px 11px;line-height:1.35;border:1px solid var(--shield-line);border-radius:5px;background:var(--shield-field);color:var(--shield-text);font:inherit;box-shadow:none;text-shadow:none}
+.hc-dnd5e-settings .window-content button:hover {border-color:var(--shield-accent);background:#3b3330}
+.hc-dnd5e-settings .window-content button:disabled {opacity:.5;cursor:default}
+.hc-dnd5e-settings .window-content :is(button,input,select):focus-visible {outline:2px solid var(--shield-accent);outline-offset:2px;box-shadow:none}
+.hc-dnd5e-settings :is(input:not([type=checkbox]),select) {width:100%;min-width:0;height:34px;padding:6px 9px;border:1px solid var(--shield-line);border-radius:5px;background:var(--shield-field);color:var(--shield-text);font:inherit;box-shadow:none}
+.hc-dnd5e-settings option {background:var(--shield-field);color:var(--shield-text)}
+.hc-dnd5e-settings .shield-hint {font-size:12px;line-height:1.45;color:var(--shield-muted);font-weight:400;overflow-wrap:anywhere}
+.hc-dnd5e-settings .shield-settings-toolbar {display:flex;gap:16px;align-items:center;padding:12px 16px;background:var(--shield-side);border-bottom:1px solid var(--shield-line)}
+.hc-dnd5e-settings .shield-settings-search {position:relative;flex:1}
+.hc-dnd5e-settings .shield-settings-search i {position:absolute;left:11px;top:10px;color:var(--shield-accent)}
+.hc-dnd5e-settings .shield-settings-search input {padding-left:33px}
+.hc-dnd5e-settings .shield-settings-toolbar>.shield-hint {font-size:11px;max-width:190px}
+.hc-dnd5e-settings .shield-settings-workspace {display:grid;grid-template-columns:182px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
+.hc-dnd5e-settings .shield-settings-nav {display:flex;flex-direction:column;gap:5px;background:var(--shield-side);padding:12px 9px;border-right:1px solid var(--shield-line);overflow-y:auto}
+.hc-dnd5e-settings .shield-settings-nav button {display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:40px;text-align:left;font-size:13px;padding:9px;background:transparent;border-color:transparent;color:var(--shield-muted)}
+.hc-dnd5e-settings .shield-settings-nav i {color:var(--shield-accent);width:18px;text-align:center}
+.hc-dnd5e-settings .shield-settings-nav button.active {background:#38312b;border-color:var(--shield-accent);color:var(--shield-text)}
+.hc-dnd5e-settings .shield-settings-main {overflow:auto;min-width:0;padding:18px;scrollbar-color:var(--shield-line) transparent}
+.hc-dnd5e-settings .shield-settings-heading {display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.hc-dnd5e-settings .shield-reset {font-size:11px;background:transparent;min-height:26px;padding:5px 8px;color:var(--shield-muted)}
+.hc-dnd5e-settings .shield-settings-card {background:var(--shield-card);border:1px solid var(--shield-line);border-radius:8px;padding:12px 14px 4px;margin:12px 0}
+.hc-dnd5e-settings .shield-setting-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--shield-line)}
+.hc-dnd5e-settings .shield-setting-row:last-child {border-bottom:0}
+.hc-dnd5e-settings .shield-setting-row label {display:block;font-size:13px;font-weight:600;line-height:1.4;cursor:pointer}
+.hc-dnd5e-settings .shield-setting-row .shield-hint {margin-top:5px}
+.hc-dnd5e-settings .shield-setting-stacked {grid-template-columns:minmax(0,1fr);gap:9px}
+.hc-dnd5e-settings .shield-setting-row input[type=number] {width:78px;text-align:center}
+.hc-dnd5e-settings input.shield-toggle {appearance:none;position:relative;width:34px;height:20px;margin:0;border:1px solid #716a68;border-radius:20px;background:#625b5a;cursor:pointer;flex:none;transform:none}
+.hc-dnd5e-settings input.shield-toggle:before {content:'';position:absolute;width:12px;height:12px;left:3px;top:3px;background:#ece6df;border:0;border-radius:50%;margin:0;transform:none}
+.hc-dnd5e-settings input.shield-toggle:after {display:none}
+.hc-dnd5e-settings input.shield-toggle:checked {background:var(--shield-accent);border-color:var(--shield-accent)}
+.hc-dnd5e-settings input.shield-toggle:checked:before {left:17px;background:#27201c}
+.hc-dnd5e-settings .shield-device {display:inline-block;font-size:10px;color:var(--shield-accent);margin-top:5px;border:1px solid var(--shield-line);padding:2px 5px;border-radius:4px}
+.hc-dnd5e-settings .shield-settings-footer {display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--shield-side);border-top:1px solid var(--shield-line);flex:none;margin:0}
+.hc-dnd5e-settings [data-draft-status] {margin-right:auto;color:var(--shield-muted);font-size:11px}
+.hc-dnd5e-settings [data-save] {background:var(--shield-accent);border-color:var(--shield-accent);color:#241c13;font-weight:600}
+.hc-dnd5e-settings .shield-file-field {display:flex;gap:6px}
+.hc-dnd5e-settings .shield-template-row {display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--shield-line)}
+.hc-dnd5e-settings .shield-template-row span {flex:1;overflow-wrap:anywhere}
+.hc-dnd5e-settings [data-template-new] {margin:12px 0}
+.hc-dnd5e-settings .shield-draft-note {font-size:11px;color:var(--shield-accent);padding:10px 0}
+.hc-dnd5e-settings :is(.blacklist-toolbar,.blacklist-add) {display:flex;align-items:center;gap:8px;margin:12px 0}
+.hc-dnd5e-settings [data-blacklist-count] {font-size:11px;white-space:nowrap;color:var(--shield-muted)}
+.hc-dnd5e-settings .blacklist-add select {width:145px;flex:none}
+.hc-dnd5e-settings .blacklist-drop {border:1px dashed var(--shield-accent);border-radius:6px;background:var(--shield-side);color:var(--shield-accent);padding:18px 12px;text-align:center;margin:12px 0}
+.hc-dnd5e-settings .drag-over .blacklist-drop {background:#473a28;outline:2px solid var(--shield-accent)}
+.hc-dnd5e-settings table {width:100%;border-collapse:collapse;background:transparent;border:0;margin:12px 0;font-family:inherit;font-size:12px}
+.hc-dnd5e-settings :is(th,td) {padding:9px 6px;text-align:left;border-bottom:1px solid var(--shield-line);color:var(--shield-text);font-weight:400;background:transparent;vertical-align:middle}
+.hc-dnd5e-settings thead {background:var(--shield-side);border:0;text-shadow:none}
+.hc-dnd5e-settings th {color:var(--shield-muted);font-size:11px}
+.hc-dnd5e-settings tr:nth-child(even) {background:transparent}
+.hc-dnd5e-settings .blacklist-item {display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;min-width:0}
+.hc-dnd5e-settings .blacklist-item>img {width:32px;height:32px;object-fit:cover;border:1px solid var(--shield-line);border-radius:4px;flex:none}
+.hc-dnd5e-settings .blacklist-item>i {width:32px;flex:none;text-align:center;color:var(--shield-muted)}
+.hc-dnd5e-settings .blacklist-method {display:inline-block;color:var(--shield-muted);font-size:10px;border:1px solid var(--shield-line);border-radius:4px;padding:3px 5px}
+.hc-dnd5e-settings .blacklist-item code {font-size:10px;word-break:break-all;background:transparent;color:var(--shield-muted)}
+.hc-dnd5e-settings details {font-size:11px;color:var(--shield-muted);padding:5px 0}
+.hc-dnd5e-settings summary {cursor:pointer}
 @media(max-width:700px) {
-  .pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-workspace {grid-template-columns:140px minmax(0,1fr)}
-  .pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-main {padding:10px}
-  .pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-nav {padding:8px 4px}
-  .pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-nav button {font-size:12px;padding:8px 4px;gap:6px}
-  .pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-toolbar>.shield-hint {display:none}
-  .pf2e-shield-action-mechanic-from-dnd-settings .blacklist-add {flex-wrap:wrap}
-  .pf2e-shield-action-mechanic-from-dnd-settings .blacklist-add input {flex:1;width:80px}
-  .pf2e-shield-action-mechanic-from-dnd-settings .shield-settings-footer {flex-wrap:wrap;padding:8px}
-  .pf2e-shield-action-mechanic-from-dnd-settings [data-draft-status] {width:100%}
+  .hc-dnd5e-settings .shield-settings-workspace {grid-template-columns:140px minmax(0,1fr)}
+  .hc-dnd5e-settings .shield-settings-main {padding:10px}
+  .hc-dnd5e-settings .shield-settings-nav {padding:8px 4px}
+  .hc-dnd5e-settings .shield-settings-nav button {font-size:12px;padding:8px 4px;gap:6px}
+  .hc-dnd5e-settings .shield-settings-toolbar>.shield-hint {display:none}
+  .hc-dnd5e-settings .blacklist-add {flex-wrap:wrap}
+  .hc-dnd5e-settings .blacklist-add input {flex:1;width:80px}
+  .hc-dnd5e-settings .shield-settings-footer {flex-wrap:wrap;padding:8px}
+  .hc-dnd5e-settings [data-draft-status] {width:100%}
 }

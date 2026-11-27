@@ -1,8 +1,8 @@
 {
   "id": "hc-dnd5e",
   "title": "Hardness & Cover: D&D 5e",
-  "description": "PF2e-style Shield Block, Hardness, shield Hit Points, Broken Threshold, repair, tower-shield cover, and shield bashes for D&D5e.",
-  "version": "1.6.3",
+  "description": "Блок щитом, твёрдость, прочность, ремонт, укрытие и удар щитом. / Shield Block, Hardness, durability, repair, Take Cover, and Shield Bash.",
+  "version": "1.0.0",
   "authors": [
     {
       "name": "y_deda_povis",
@@ -20,7 +20,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "6.0.6",
-          "verified": "6.0.6"
+          "verified": "6.1.1"
         }
       }
     ],
@@ -39,6 +39,14 @@
     "styles/shield-mechanic.css",
     "styles/settings-window.css"
   ],
+  "packs": [
+    {
+      "name": "shield-macros",
+      "label": "H&C — Макросы / Macros",
+      "path": "packs/shield-macros",
+      "type": "Macro"
+    }
+  ],
   "languages": [
     {
       "lang": "ru",
@@ -53,6 +61,8 @@
   ],
   "socket": true,
   "url": "https://github.com/y-deda-povis/HC-DND5e",
+  "license": "LICENSE",
+  "changelog": "https://github.com/y-deda-povis/HC-DND5e/releases/tag/v1.0.0",
   "manifest": "https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json",
-  "download": "https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/hc-dnd5e.zip"
+  "download": "https://github.com/y-deda-povis/HC-DND5e/releases/download/v1.0.0/hc-dnd5e-v1.0.0.zip"
 }

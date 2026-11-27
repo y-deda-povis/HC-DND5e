@@ -10,9 +10,15 @@
       "CardTitle": "Shield Block",
       "CardWith": "blocks with",
       "Damage": "Incoming damage",
-      "Hardness": "Absorbed by Hardness",
+      "Hardness": "Hardness",
+      "LedgerTitle": "Damage calculation",
+      "FlowTitle": "Damage flow",
+      "RemainingShort": "Remaining",
+      "OutcomeTitle": "Damage taken",
+      "HardnessRollTitle": "Hardness roll for {shield}",
       "ToActor": "Damage to bearer",
       "ToShield": "Damage to shield",
+      "ToShieldShort": "Shield",
       "ShieldHP": "Shield HP",
       "ManualTitle": "Manual Shield Block",
       "ManualPrompt": "Enter final incoming damage (after resistances). {shield} absorbs up to {hardness}.",
@@ -20,8 +26,7 @@
       "AttackKind": "Incoming attack type",
       "UnknownAttack": "Unknown attack",
       "Timer": "Time remaining:",
-      "Seconds": "sec.",
-      "Source": "Damage source: ID/UUID or name (required when blacklist is non-empty)"
+      "Seconds": "sec."
     },
     "State": {
       "Broken": "Broken",
@@ -42,33 +47,43 @@
       "EffectName": "Take Cover behind {shield}"
     },
     "Config": {
-      "Title": "PF2e shield settings: {shield}",
-      "Hint": "These values are stored on this item. A preset fills the standard PF2e values; every field can then be adjusted.",
-      "PF2eStats": "PF2e statistics",
+      "Title": "Shield Parameters: {shield}",
+      "Hint": "These values are stored on this item. A preset fills the shield template values; every field can then be adjusted.",
+      "ShieldStats": "Shield Parameters",
       "Preset": "Shield template",
       "Hardness": "Hardness",
       "MaxHP": "Maximum HP",
+      "CurrentHP": "Current HP",
       "BrokenThreshold": "Broken Threshold",
       "ACBonus": "AC bonus",
-      "Enabled": "Enable PF2e shield mechanics for this item",
+      "Enabled": "Enable H&C shield mechanics for this item",
       "Bash": "Shield Bash",
       "BashBonus": "Extra attack bonus",
       "BashDamage": "Damage formula",
       "BashType": "Damage type",
       "BashProficient": "Add proficiency bonus",
-      "SyncAC": "Write PF2e AC bonus to the dnd5e armor field",
-      "ButtonTooltip": "Configure PF2e shield mechanics",
+      "SyncAC": "Apply AC bonus to shield",
+      "TowerShield": "Allow Take Cover behind this shield",
+      "CoverDexSaveBonus": "Dexterity saving throw bonus while taking cover",
+      "CoverMovementBonus": "Movement penalty while tower shield is equipped",
+      "ButtonTooltip": "Configure H&C shield mechanics",
       "blockRanged": "Block ranged attacks",
       "blockSpellAttacks": "Block spell damage",
       "meleeOnly": "Block melee attacks only",
       "BlockRules": "Eligible attacks",
-      "BlockRulesHint": "Disabling spell blocking excludes all spell damage: attack rolls, saving throws, areas and automatic damage. Melee only excludes ranged attacks and non-attack damage. Melee spell attacks also require spell blocking. With restrictions enabled, unknown sources cannot be blocked automatically; specify their type in manual blocking.",
-      "MagicRequired": "Spell damage blocking is unavailable: this shield lacks the Magical property. Add it in the standard item settings.",
+      "BlockRuleHints": {
+        "blockRanged": "Allows blocking hits from ranged and thrown weapons.",
+        "blockSpellAttacks": "Allows blocking spell damage from attacks, saving throws, areas, and automatic damage.",
+        "meleeOnly": "Excludes ranged attacks and damage without an attack. Melee spell attacks still require spell damage blocking. With restrictions enabled, specify an unknown source's type when blocking manually."
+      },
+      "CoverACBonus": "AC bonus when taking cover",
+      "CoverWorldDefault": "Default: {value}",
+      "MagicRequired": "Blocking spells requires an active Magical property. Check the shield’s properties, attunement and antimagic effects.",
       "MagicRuleHint": "This world requires the Magical property to block spell damage. A template permission does not override this requirement."
     },
     "Sheet": {
-      "Title": "PF2e Shield Status",
-      "Tab": "PF2e Shield",
+      "Title": "Shield Status",
+      "Tab": "H&C Shield",
       "Profile": "Profile:",
       "Equipped": "Equipped:",
       "Mechanics": "Mechanics:",
@@ -77,25 +92,47 @@
       "Yes": "yes",
       "No": "no",
       "Ready": "Ready",
+      "Condition": "Condition",
+      "Cover": "Take Cover",
+      "CoverDexBonus": "Dexterity saving throw bonus",
+      "TowerMovement": "Movement penalty",
       "HP": "HP",
       "Hardness": "Hardness",
       "BrokenThreshold": "Broken Threshold",
-      "PF2eAC": "PF2e AC bonus",
-      "DndAC": "dnd5e AC bonus",
+      "ACBonus": "AC bonus",
       "Block": "Shield Block",
       "BlockReady": "available",
       "BlockDisabled": "disabled for this item",
+      "BlockBanned": "blocked by the GM",
+      "ActualAC": "AC from shield",
+      "ACDegradation": "Penalty: −{amount}",
+      "ACNotApplied": "Not contributing to AC",
       "BlockWorldDisabled": "disabled in world settings",
       "BlockUnequipped": "equip the shield first",
       "BlockNoActor": "only on an actor",
-      "BlockUnavailable": "reaction unavailable",
-      "Bash": "Shield Bash settings",
+      "BlockUnavailable": "resource unavailable",
+      "BlockRulesTitle": "Blockable Attacks",
+      "Additional": "Additional Details",
+      "BlockRules": {
+        "blockRanged": "Ranged attacks",
+        "blockSpellAttacks": "Spell damage",
+        "meleeOnly": "Melee only"
+      },
+      "Bash": "Shield parameters",
       "BashDamage": "Damage",
-      "BashBonus": "Extra attack",
+      "BashBonus": "Attack bonus",
       "BashProficiency": "Proficiency bonus"
     },
+    "Macros": {
+      "GMOnly": "Only a GM can change the Shield Block ban.",
+      "SelectTokens": "Select at least one token.",
+      "SelectedBlocked": "Shield Block disabled for selected actors ({count}).",
+      "SelectedRestored": "Individual Shield Block ban lifted ({count}).",
+      "AllBlocked": "Shield Block disabled for all actors in the world.",
+      "AllRestored": "World-wide Shield Block ban lifted."
+    },
     "Menu": {
-      "Title": "Shield: {shield}",
+      "Title": "Shield Actions",
       "Stats": "Hardness {hardness}; HP {hp}/{maxHP}; BT {brokenThreshold}.",
       "Equipped": "Shield is equipped.",
       "NotEquipped": "Shield is not equipped: automatic block is unavailable.",
@@ -104,7 +141,7 @@
       "bash": "Shield Bash",
       "cover": "Take Cover",
       "configure": "Configure",
-      "ButtonTooltip": "PF2e shield actions"
+      "ButtonTooltip": "Shield Actions"
     },
     "Preset": {
       "auto": "Auto-detect from name",
@@ -122,12 +159,19 @@
       "PromptFailed": "The shield prompt could not be delivered. Damage will be applied without blocking.",
       "Destroyed": "{shield} is destroyed.",
       "Broken": "{shield} is broken and can no longer Shield Block.",
+      "BrokenStillBlocks": "{shield} is broken.",
+      "BrokenACPenalty": "Shield AC bonus penalty −{penalty}.",
       "CannotRepairDestroyed": "A destroyed shield cannot be repaired with the current world settings.",
       "NoEquippedShield": "This actor has no equipped shield.",
       "NoShield": "This actor has no shield.",
       "CannotBlock": "This shield cannot Shield Block right now.",
+      "CannotBash": "The linked shield cannot be used to bash right now.",
       "NotTowerShield": "Take Cover is only available for a tower shield.",
-      "Cover": "The shield grants another +{bonus} AC until the bearer’s next turn.",
+      "Cover": "The shield grants +{bonus} AC and +{dexBonus} to Dexterity saves until the bearer’s next turn.",
+      "TowerMovementEffect": "Tower shield movement penalty ({shield})",
+      "CoverActionUsed": "Take Cover is unavailable: the {action} has already been used.",
+      "HardnessRollFailed": "The Hardness formula could not be rolled. Damage will be applied without blocking.",
+      "HardnessCardFailed": "The Hardness roll could not be posted to chat; the block was applied without its roll card.",
       "Saved": "Settings for {shield} saved.",
       "WrongSystem": "This module requires the dnd5e system.",
       "ConfigurationLocked": "The GM has disabled shield configuration for players.",
@@ -147,29 +191,37 @@
         "Hint": "Respect Midi-QOL's used reaction and record Shield Block there. Does not apply outside combat or with unlimited blocks."
       },
       "enabled": {
-        "Name": "Enable PF2e shield mechanics",
+        "Name": "Enable H&C shield mechanics",
         "Hint": "Completely enables or disables automatic Shield Block offers."
+      },
+      "defaultShieldBlockPlayersOnly": {
+        "Name": "Default Shield Block to player-owned actors only",
+        "Hint": "Disables shield mechanics by default for actors without a player owner. An individual shield setting takes precedence."
       },
       "promptMode": {
         "Name": "Shield Block offer",
-        "Hint": "Ask shows the shield bearer a choice before damage; Automatic always blocks; Manual only disables the interceptor.",
-        "Ask": "Ask the owner",
+        "Hint": "Ask offers a choice before damage. Automatic always blocks. Manual only disables the interceptor.",
+        "Ask": "Ask",
         "Automatic": "Block automatically",
         "Manual": "Manual only"
       },
       "promptRecipient": {
         "Name": "Offer recipient",
-        "Hint": "Choose the actor owner, active GM, or client applying damage.",
-        "Owner": "First active owner",
+        "Hint": "When asking all connected owners, the first answer applies. The GM receives the offer if no owner is online.",
+        "Owner": "All connected owners",
         "GM": "Active GM",
         "Applying": "Damage-applying client"
       },
-      "blockLimit": {
-        "Name": "Reaction limit",
-        "Hint": "Until next turn approximates the PF2e reaction: after blocking, it returns at the start of the bearer’s next turn. There is no limit outside combat.",
-        "Turn": "Until bearer’s next turn",
-        "Round": "Once per round",
-        "Unlimited": "No limit"
+      "blockResource": {
+        "Name": "Shield Block resource",
+        "Hint": "In combat, blocking spends the selected resource if available. Outside combat, no resource is spent.",
+        "Choices": { "reaction": "Reaction", "bonus": "Bonus Action", "action": "Action" }
+      },
+      "hardnessRollMode": {
+        "Name": "Show shield Hardness roll result",
+        "Hint": "Choose to show the roll result in the Shield Block prompt or post the roll to chat after selecting Shield Block. Dice So Nice animates the roll when active.",
+        "Inline": "Immediately in Shield Block",
+        "Chat": "Roll after Shield Block"
       },
       "defaultPreset": {
         "Name": "Preset for unidentified shields",
@@ -189,37 +241,90 @@
       },
       "allowBrokenBlock": {
         "Name": "Allow broken shields to block",
-        "Hint": "Off by default, as in PF2e."
+        "Hint": "Off by default."
       },
       "autoUnequipBroken": {
         "Name": "Unequip broken shield",
         "Hint": "Clears the dnd5e equipped checkbox at Broken Threshold, removing its native AC bonus."
       },
+      "autoUnequipDestroyed": {
+        "Name": "Unequip destroyed shield",
+        "Hint": "Unequips a shield when its HP drops to zero."
+      },
+      "shieldACDegradation": {
+        "Name": "Shield AC bonus penalty",
+        "Hint": "Fixed penalties apply at Broken Threshold. Proportional mode uses current HP. Disable automatic unequipping for broken shields to keep the reduced AC bonus.",
+        "Choices": {
+          "off": "Off",
+          "minusOne": "−1 AC after breaking",
+          "half": "Half bonus after breaking, rounded down",
+          "proportional": "Proportional to current HP, rounded down"
+        }
+      },
+      "settingsPreset": {
+        "Name": "Settings preset",
+        "Hint": "As Intended fills in the world settings from the preset. Editing any of them switches the selection to Custom. Save changes to apply them.",
+        "Intended": "As Intended",
+        "Custom": "Custom"
+      },
       "reequipAfterRepair": {
-        "Name": "Re-equip after repair",
+        "Name": "Re-equip broken shields after repair",
         "Hint": "Re-equips a shield when repair raises it above Broken Threshold."
       },
       "repairDestroyed": {
         "Name": "Allow repair of destroyed shield",
-        "Hint": "Destroyed items normally cannot be repaired; enable this as a house rule."
+        "Hint": "Allows the Repair Shield action at 0 HP."
+      },
+      "reequipAfterDestroyedRepair": {
+        "Name": "Re-equip destroyed shields after repair",
+        "Hint": "Equips the shield as soon as its HP rises above zero, even if it is still broken. Applies to repairs and to current HP edits in the shield settings."
       },
       "acIntegration": {
         "Name": "AC bonus integration",
-        "Hint": "By default, the item's native dnd5e AC bonus is preserved. Sync can also be selected in an individual shield dialog.",
+        "Hint": "The H&C bonus is selected by default. Apply it in the shield’s settings or select the native dnd5e bonus.",
         "Dnd": "Use native dnd5e AC",
-        "Sync": "Offer PF2e synchronization"
+        "Sync": "Use H&C bonus"
       },
       "towerCoverEnabled": {
         "Name": "Tower-shield Take Cover",
-        "Hint": "Adds a Take Cover action for tower shields. It is not a Raise a Shield action."
+        "Hint": "Adds a Take Cover action for tower shields."
+      },
+      "towerCoverCancelOnMove": {
+        "Name": "End shield cover on movement",
+        "Hint": "Ends tower shield cover when the token walks into a different grid space."
       },
       "towerCoverBonus": {
         "Name": "Extra Take Cover AC",
-        "Hint": "Added above the native dnd5e shield AC until the bearer’s next turn. PF2e default: +2."
+        "Hint": "Added above the native dnd5e shield AC until the bearer’s next turn."
+      },
+      "towerCoverDexSaveBonus": {
+        "Name": "Dexterity saving throw bonus while taking cover",
+        "Hint": "Applies until cover ends when the shield or template uses the default value."
+      },
+      "coverActionCost": {
+        "Name": "Take Cover action cost",
+        "Hint": "When Midi-QOL is active, action or bonus-action usage is tracked. Take Cover still works without Midi-QOL, but action use cannot be tracked.",
+        "Action": "Action",
+        "Bonus": "Bonus action",
+        "None": "None"
       },
       "createChatCards": {
         "Name": "Create chat cards",
         "Hint": "Post a compact Shield Block and repair log to chat."
+      },
+      "chatCardTheme": {
+        "Name": "Shield Block card theme",
+        "Hint": "Choose a theme for new cards. Classic uses the Foundry chat message background.",
+        "Light": "Light",
+        "Dark": "Dark",
+        "Classic": "Classic",
+        "Parchment": "Parchment and Olive"
+      },
+      "chatCardLayout": {
+        "Name": "Shield Block card layout",
+        "Hint": "Choose how the damage breakdown appears in chat messages.",
+        "Ledger": "Table",
+        "Flow": "Flow"
       },
       "allowPlayerConfiguration": {
         "Name": "Allow players to configure shields",
@@ -243,7 +348,7 @@
       },
       "breakSoundEnabled": {
         "Name": "Play shield break sound",
-        "Hint": "Play on becoming broken or destroyed, instead of the damage sound."
+        "Hint": "Adds a sound when the shield reaches its Broken Threshold with HP remaining."
       },
       "breakSound": {
         "Name": "Break sound file",
@@ -252,6 +357,18 @@
       "breakSoundVolume": {
         "Name": "Break volume",
         "Hint": "From 0 (silent) to 1 (100%)."
+      },
+      "destroySoundEnabled": {
+        "Name": "Play shield destruction sound",
+        "Hint": "Adds a sound when the shield drops to zero HP."
+      },
+      "destroySound": {
+        "Name": "Destruction sound file",
+        "Hint": "Choose an audio file accessible to all users."
+      },
+      "destroySoundVolume": {
+        "Name": "Destruction volume",
+        "Hint": "From 0 (muted) to 1 (100%)."
       },
       "defaultBlockRanged": {
         "Name": "Block ranged attacks — default",
@@ -326,7 +443,7 @@
       "Help": "How the blacklist works"
     },
     "SettingsUI": {
-      "Title": "PF2e Shield Settings",
+      "Title": "H&C Shield Settings",
       "Open": "Open shield settings",
       "MenuHint": "Block rules, durability, templates, blacklist, sounds and integrations in one window.",
       "Search": "Search all sections…",
@@ -362,35 +479,42 @@
       "UnsavedTitle": "Unsaved changes",
       "Unsaved": "Close this window and discard unsaved changes? Settings already saved will remain unchanged.",
       "Sections": {
-        "main": "General",
-        "rules": "Block rules",
-        "prompt": "Prompt & chat",
+        "main": "Shield Block",
+        "rules": "Eligible damage",
         "shields": "Shields & templates",
-        "durability": "Durability & AC",
-        "blacklist": "Blacklist",
+        "cover": "Cover",
+        "chat": "Chat",
         "sound": "Sounds",
         "integrations": "Integrations"
       },
       "Groups": {
-        "general": "General rules",
+        "preset": "Settings preset",
+        "general": "Block availability",
         "attacks": "Eligible damage",
-        "magic": "Magical shields",
+        "blacklist": "Blacklist",
         "prompt": "Block prompt",
         "defaults": "Default values",
-        "durability": "Breaking & repair",
-        "armor": "Armor & cover",
+        "templates": "Custom templates",
+        "durability": "Breaking & destruction",
+        "repair": "Repair",
+        "armor": "Armor Class",
+        "access": "Player permissions",
+        "coverRules": "Cover rules",
+        "coverBonuses": "Cover bonuses",
+        "chat": "Shield Block card",
         "damage": "Shield damage",
         "break": "Shield breaking",
-        "integrations": "Automation & diagnostics"
+        "destroy": "Shield destruction",
+        "midi": "Midi-QOL",
+        "diagnostics": "Diagnostics"
       },
       "Descriptions": {
-        "main": "Module behavior, player permissions and reaction limits.",
-        "rules": "Default values for shields. The Magical requirement applies to all shields and takes precedence over template permissions.",
-        "prompt": "Configure the block prompt, damage visibility and result messages.",
-        "shields": "Choose initial shield values and manage custom templates. Editing a template does not overwrite existing shields.",
-        "durability": "Configure broken shields, repair and shield defenses.",
-        "blacklist": "Block exclusions by ID, UUID or original name.",
-        "sound": "Choose separate files and volumes for damage and breaking. Volume ranges from 0 to 1.",
+        "main": "Choose the block resource, prompt recipients, and what the prompt displays.",
+        "rules": "Set eligible damage sources and exclusions. The Magical requirement applies to every shield.",
+        "shields": "Set shield profiles, durability, repairs, shield AC, and player permissions.",
+        "cover": "Set the cost of taking cover, when it ends, and the bonuses it grants.",
+        "chat": "Set the Shield Block card appearance and whether to post it in chat.",
+        "sound": "Choose separate files and volumes for shield damage, breaking, and destruction.",
         "integrations": "Coordinate blocking with Midi-QOL. Diagnostic logging applies only to your device."
       }
     }

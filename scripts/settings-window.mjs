@@ -25,10 +25,12 @@ export function createSettingsWindowClass({TemplateEditor,BlacklistEditor}) {
       const sections=SETTINGS_SECTIONS.map(section=>({...section,label:text(`SettingsUI.Sections.${section.id}`),
         description:text(`SettingsUI.Descriptions.${section.id}`),
         groups:section.groups.map(group=>({...group,label:text(`SettingsUI.Groups.${group.id}`),
-          fields:group.keys.filter(key=>key in this.draft.values).map(key=>this.fieldContext(key))})).filter(group=>group.fields.length),
-        templates:section.id==='shields'&&game.user.isGM,blacklist:section.id==='blacklist'&&game.user.isGM
-      })).filter(s=>s.groups.length||s.templates||s.blacklist);
-      for(const section of sections)section.resettable=section.groups.length>0;
+          templates:group.collection==='templates'&&game.user.isGM,
+          blacklist:group.collection==='blacklist'&&game.user.isGM,
+          fields:group.keys.filter(key=>key in this.draft.values).map(key=>this.fieldContext(key))
+        })).filter(group=>group.fields.length||group.templates||group.blacklist)
+      })).filter(section=>section.groups.length);
+      for(const section of sections)section.resettable=section.groups.some(group=>group.fields.length);
       return {...context,sections,gm:game.user.isGM,prefix:ID,ui:Object.fromEntries([
         'Search','ScopeWorld','ScopeClient','SaveHint','Save','Cancel','Reset','Clean','NoResults','TemplatesHint','NewTemplate',
         'EmptyTemplates','Edit','Delete','DraftHint','BlacklistHint','File','Device','Count','Results'
@@ -85,7 +87,13 @@ export function createSettingsWindowClass({TemplateEditor,BlacklistEditor}) {
     readInput(input){
       if(this.busy)return;
       const value=input.type==='checkbox'?input.checked:input.type==='number'?(input.value===''?'':Number(input.value)):input.value;
-      try{this.draft.set(input.dataset.setting,value);this.updateStatus();}catch(error){this.showError(error);}
+      const key=input.dataset.setting;
+      try{
+        const previous=this.draft.values.settingsPreset;
+        this.draft.set(key,value);
+        if(key==='settingsPreset'&&value==='intended'&&previous!==value)void this.render({force:true}).catch(error=>this.showError(error));
+        else this.updateStatus();
+      }catch(error){this.showError(error);}
     }
     filter(){
       const root=this.element,q=normalize(this.query);let matches=0;
@@ -123,6 +131,9 @@ export function createSettingsWindowClass({TemplateEditor,BlacklistEditor}) {
       // Две служебные записи блэклиста показываем как одно логическое изменение.
       const changes=this.draft.changes;const count=changes.filter(k=>k!=='blacklistDisplay').length+(changes.includes('blacklistDisplay')&&!changes.includes('blacklist')?1:0);
       const status=this.element.querySelector('[data-draft-status]');if(status)status.textContent=this.busy?text('SettingsUI.Working'):count?text('SettingsUI.Dirty',{count}):text('SettingsUI.Clean');
+      const preset=this.element.querySelector('[data-setting="settingsPreset"]');
+      if(preset&&preset.value!==this.draft.values.settingsPreset)
+        Array.from(preset.options).find(option=>option.value===this.draft.values.settingsPreset).selected=true;
       this.element.querySelectorAll('input,select,button').forEach(el=>el.disabled=this.busy);
       const save=this.element.querySelector('[data-save]');if(save)save.disabled=this.busy||!count||this.pending.size>0;
     }
