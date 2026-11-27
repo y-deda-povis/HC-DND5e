@@ -1,6 +1,11 @@
 # 🛡️ Hardness & Cover: D&D 5e
 
+[![Foundry VTT](https://img.shields.io/badge/Foundry-v14.370-1682c4?style=flat-square&labelColor=444444)](https://github.com/y-deda-povis/HC-DND5e/blob/main/module.json)
+[![DnD5e](https://img.shields.io/badge/DnD5e-v6.0.6%2B-1682c4?style=flat-square&labelColor=444444)](https://github.com/y-deda-povis/HC-DND5e/blob/main/module.json)
+[![Latest Release](https://img.shields.io/github/v/release/y-deda-povis/HC-DND5e?style=flat-square&label=Latest%20release&color=1682c4&labelColor=444444)](https://github.com/y-deda-povis/HC-DND5e/releases/latest)
+
 [Русский](#русский) · [English](#english)
+Модуль сделан с использованием AI / The module is made using AI.
 
 # Русский
 
