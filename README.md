@@ -13,33 +13,33 @@
 - **Укрытие и удар щитом.** За башенным щитом можно укрыться и получить бонусы к КБ и спасброскам Ловкости. Удар щитом создаёт в инвентаре оружие на основе щита и запускает атаку им. Рекомендую активировать Удар щитом, а потом настроить созданный предмет как хотите, после чего пользоваться атакой созданным оружием.
 
 
-**Информация о щите в его описании.**
+ · **Информация о щите в его описании.**
 
 <img width="753" height="420" alt="image" src="https://github.com/user-attachments/assets/4bf0bfff-1be5-45b1-94b8-ceebc9c2771e" />
 
 
-**Окно «Блок щитом», всплывающее после успешной атаки по вам.**
+ · **Окно «Блок щитом», всплывающее после успешной атаки по вам.**
 
 <img width="424" height="344" alt="image" src="https://github.com/user-attachments/assets/620c8241-657e-4065-9fdc-e488ee88d216" />
 
 
-**Функции щита. Активируются через клик ПКМ по предмету "Щит" и нажатию "Действия со щитом"**
+ · **Функции щита. Активируются через клик ПКМ по предмету "Щит" и нажатию "Действия со щитом"**
 
 <img width="401" height="214" alt="image" src="https://github.com/user-attachments/assets/6876015f-0bac-44f6-8f8a-a2cd689f6371" />
 
 
-**Карточка результата в чате после блокирования урона. Имеет несколько тем в настройках модуля.**
+ · **Карточка результата в чате после блокирования урона. Имеет несколько тем в настройках модуля.**
 
 <img width="298" height="377" alt="image" src="https://github.com/user-attachments/assets/cb3a7ac5-54e1-48b5-a6d9-d2d0b96fa692" />
 
 
 ### Настройки
 
-Ведущий выбирает ресурс блока, получателей запроса и таймер, может скрыть величину урона и ограничить его источники. Есть блэклист, настраиваемые шаблоны щитов, правила ремонта, оформление карточек и отдельные звуки повреждения, поломки и уничтожения. Шаблон **«Как задумано»** заполняет настройки мира готовыми значениями, которые можно менять.
+Ведущий выбирает ресурс затрачиваемый блоком щитом, получателей запроса и таймер, может скрыть урон и ограничить его источники в блэеклисте. Есть настраиваемые шаблоны щитов, правила ремонта, разные темы карточек чата и отдельные звуки повреждения, поломки и уничтожения. Шаблон **«Как задумано»** заполняет настройки мира готовыми к игре значениями.
 
-Модуль работает со стандартным применением урона D&D 5e. В компендиуме есть макросы запрета блока для выделенных токенов и всего мира.
+Модуль работает со стандартным применением урона D&D 5e. В компендиуме, для удобства Ведущих есть макросы запрета блока для выделенных токенов и всего мира.
 
- · Раздел «Блок щитом» в настройках модуля
+ · **Раздел «Блок щитом» в настройках модуля**
 <img width="914" height="984" alt="image" src="https://github.com/user-attachments/assets/4de20ae6-e180-481c-8f5f-12cdbf089577" />
 
 ### Совместимость
@@ -75,7 +75,7 @@ A module for **Foundry VTT v14** and **D&D 5e 6.0.6 or later**. The manifest lis
 - **Durability.** The shield sheet shows HP, Broken Threshold, condition, and AC bonus. Configure AC penalties, automatic unequipping and re-equipping, and whether a destroyed shield can be repaired.
 - **Take Cover and Shield Bash.** Take Cover behind a tower shield to gain AC and Dexterity saving throw bonuses. Shield Bash uses an improvised weapon attack with configurable damage.
 
-**КАРТИНКУ СЮДА** · Shield Block prompt and result card
+· Shield Block prompt and result card (screenshot above)
 
 ### Configuration
 
@@ -83,7 +83,7 @@ The GM can choose the resource spent on a block, who receives the prompt, and th
 
 The module works with standard D&D 5e damage application. The compendium includes macros to disable blocking for selected tokens or the entire world.
 
-**КАРТИНКУ СЮДА** · Shield Block section of the module settings
+· Shield Block section of the module settings (screenshot above)
 
 ### Compatibility
 
