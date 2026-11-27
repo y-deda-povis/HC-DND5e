@@ -1,116 +1,257 @@
-# Hardness & Cover: D&D 5e
+# 🛡️ Hardness & Cover: D&D 5e
 
 [Русский](#русский) · [English](#english)
 
-## Русский
+# Русский
 
-Модуль для **Foundry VTT v14** и **D&D 5e от 6.0.6**. Проверенные версии в манифесте — Foundry 14.370 и D&D 5e 6.1.1. Интерфейс доступен на русском и английском.
+**Hardness & Cover: D&D 5e** — модуль для Foundry VTT v14, расширяющий стандартные механики щитов в D&D 5e и вдохновлённый системой защиты из Pathfinder 2e.
 
-### Возможности
+Щиты перестают быть просто пассивным бонусом к классу брони и становятся полноценным тактическим инструментом. Блокируйте входящий урон, жертвуйте прочностью щита ради защиты персонажа, укрывайтесь за башенными щитами и используйте их в качестве оружия.
 
-- **Блок щитом.** Владелец надетого щита может заблокировать входящий урон. Твёрдость поглощает часть урона, остаток получают персонаж и щит. Твёрдость можно задать числом или формулой броска.
-- **Прочность.** В листе щита видны ОЗ, предел поломки, состояние и бонус КБ. Настраиваются штраф к КБ, снятие и повторное надевание щита, а также ремонт из состояния «Уничтожен».
-- **Укрытие и удар щитом.** За башенным щитом можно укрыться и получить бонусы к КБ и спасброскам Ловкости. Удар щитом создаёт в инвентаре оружие на основе щита и запускает атаку им. Рекомендую активировать Удар щитом, а потом настроить созданный предмет как хотите, после чего пользоваться атакой созданным оружием.
-- **Шаблоны и кастомизация.** Вы можете сделать свои шаблоны щитов и быстро переключать существующие щиты на них, а настройки позволяют изменить почти каждый элемент мода под себя.
+Модуль автоматизирует новые механики и предоставляет ведущему широкие возможности для их адаптации под домашние правила.
 
+## ⚔️ Основные возможности
 
- · **Информация о щите в его описании.**
+### 🛡️ Блок щитом
 
-<img width="753" height="420" alt="image" src="https://github.com/user-attachments/assets/4bf0bfff-1be5-45b1-94b8-ceebc9c2771e" />
-
-
- · **Окно «Блок щитом», всплывающее после успешной атаки по вам.**
+При получении входящего урона персонаж с экипированным щитом может заблокировать его (по умолчанию только Ведущий видит наносимый урон в карточке блока).
 
 <img width="424" height="344" alt="image" src="https://github.com/user-attachments/assets/620c8241-657e-4065-9fdc-e488ee88d216" />
 
+Каждый щит обладает характеристикой **«Твёрдость»**, определяющей количество поглощаемого урона. Оставшийся урон одновременно наносится персонажу и щиту.
 
- · **Функции щита. Активируются через клик ПКМ по предмету "Щит" и нажатию "Действия со щитом"**
-
-<img width="401" height="214" alt="image" src="https://github.com/user-attachments/assets/6876015f-0bac-44f6-8f8a-a2cd689f6371" />
-
-
- · **Карточка результата в чате после блокирования урона. Имеет несколько тем в настройках модуля.**
+Например, при блокировании 29 единиц урона щитом с твёрдостью 5:
 
 <img width="298" height="377" alt="image" src="https://github.com/user-attachments/assets/cb3a7ac5-54e1-48b5-a6d9-d2d0b96fa692" />
 
+Твёрдость может быть как фиксированным значением, так и формулой броска, например 2d6+1.
 
-### Настройки
+### 💔 Прочность и ремонт
 
-Ведущий выбирает ресурс затрачиваемый блоком щитом, получателей запроса и таймер, может скрыть урон и ограничить его источники в блэеклисте. Есть настраиваемые шаблоны щитов, правила ремонта, разные темы карточек чата и отдельные звуки повреждения, поломки и уничтожения. Шаблон **«Как задумано»** заполняет настройки мира готовыми к игре значениями.
+Щиты обладают собственными очками здоровья, пределом поломки и состоянием:
 
-Модуль работает со стандартным применением урона D&D 5e. В компендиуме, для удобства Ведущих есть макросы запрета блока для выделенных токенов и всего мира.
+- **Исправен** — сохраняет свои защитные свойства.
+- **Сломан** — может частично потерять свою эффективность.
+- **Уничтожен** — запас прочности полностью исчерпан.
 
- · **Раздел «Блок щитом» в настройках модуля**
+Последствия поломки, штрафы к КБ, автоматическое снятие щитов и правила ремонта настраиваются ведущим.
+
+Все характеристики и текущее состояние отображаются непосредственно в описании предмета.
+<img width="753" height="420" alt="image" src="https://github.com/user-attachments/assets/4bf0bfff-1be5-45b1-94b8-ceebc9c2771e" />
+
+
+### 🏰 Укрытие за щитом (по умолчанию доступно в шаблоне Башенного щита в "Действиях со щитом")
+
+Владельцы башенных щитов могут укрываться за ними, получая дополнительные бонусы к классу брони и спасброскам Ловкости.
+
+### ⚔️ Удар щитом
+
+Используйте щит не только для защиты, но и для нападения.
+
+Модуль позволяет создать оружие на основе экипированного щита, характеристики которого можно дополнительно настроить средствами системы D&D 5e.
+
+<img width="401" height="214" alt="image" src="https://github.com/user-attachments/assets/6876015f-0bac-44f6-8f8a-a2cd689f6371" />
+
+### 📚 Пользовательские шаблоны
+
+Создавайте собственные разновидности щитов с различной твёрдостью, прочностью и пределом поломки.
+
+Система шаблонов позволяет быстро применять подготовленные характеристики к существующим предметам, упрощая создание обычных, магических и уникальных щитов.
+
+## ⚙️ Настройки и кастомизация
+
+Hardness & Cover позволяет адаптировать механики под потребности вашей игровой группы.
+
+Ведущему доступны:
+
+- Выбор ресурса, затрачиваемого при блокировании.
+- Настройка получателей запроса и таймера блокирования.
+- Скрытие информации о входящем уроне.
+- Ограничение источников блокируемого урона.
+- Настройка последствий поломки и правил ремонта.
+- Создание пользовательских шаблонов щитов.
+- Различные темы карточек результатов в чате.
+- Звуковые эффекты повреждения, поломки и уничтожения.
+- Макросы управления доступностью блокирования.
+
+Для быстрого начала игры предусмотрен готовый набор настроек **«Как задумано»**, который можно в дальнейшем изменить под свои предпочтения.
+
 <img width="914" height="984" alt="image" src="https://github.com/user-attachments/assets/4de20ae6-e180-481c-8f5f-12cdbf089577" />
 
-### Совместимость
 
-Версии, учтённые при интеграции для Foundry VTT 14.370 и D&D 5e 6.1.1.
+## 🔗 Совместимость
 
-| Модуль | Версия | Что учитывает Hardness & Cover |
-| --- | --- | --- |
-| Midi-QOL | `14.7.0` | Блок перед применением урона и общий учёт расходуемого ресурса |
-| Dynamic Active Effects (DAE) | `14.6.10` | Активные эффекты укрытия и ключ запрета Блока щитом |
-| Tidy 5e Sheets | `15.0.1` | Панель состояния щита в описании предмета |
-| Coven’s Automation Toolkit (CAT) | `0.1.10` | Предложение блока после модификаторов урона |
-| Cauldron of Plentiful Resources (chris-premades) | `2.1.10` | Ограничения реакции, используемые автоматизациями |
-| Gambit’s Premades | `3.0.8` | Ограничения реакции и дополнительный урон «Ярости маленького» |
-| Face and Back | `1.0.0` | Итоговое направление удара с учётом защитного разворота (ещё не вышел) |
+| Параметр | Версия |
+|---|---|
+| Foundry VTT | v14 |
+| D&D 5e | 6.0.6+ |
+| Проверенная версия Foundry VTT | 14.370 |
+| Проверенная версия D&D 5e | 6.1.1 |
+| Локализация | Русский / English |
+
+Модуль работает со стандартным применением урона D&D 5e и учитывает особенности следующих модулей:
+
+| Модуль | Версия интеграции |
+|---|---|
+| Midi-QOL | 14.7.0 |
+| Dynamic Active Effects (DAE) | 14.6.10 |
+| Tidy 5e Sheets | 15.0.1 |
+| Coven’s Automation Toolkit (CAT) | 0.1.10 |
+| Cauldron of Plentiful Resources | 2.1.10 |
+| Gambit’s Premades | 3.0.8 |
 
 ### Рекомендуемые модули
 
-[Руки на токене](https://github.com/che6ip/Token-hands/)
+- [Руки на токене](https://github.com/che6ip/Token-hands/)
+- [D&D 5e: Руки на токене](https://github.com/che6ip/Token-hands-DnD5e)
 
-[D&D 5e: Руки на токене](https://github.com/che6ip/Token-hands-DnD5e)
+## 📥 Установка
 
-### Установка
+1. Откройте раздел дополнительных модулей Foundry VTT.
+2. Нажмите «Установить модуль».
+3. Вставьте адрес манифеста:
 
-1. В Foundry откройте **Дополнительные модули → Установить модуль**, вставьте адрес манифеста и нажмите «Установить». [Манифест модуля](https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json)
-2. В мире D&D 5e включите **Hardness & Cover: D&D 5e** в списке модулей, наденьте щит и откройте его описание.
+`https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json`
 
-Для ручной установки распакуйте папку `hc-dnd5e` из релизного ZIP в `Data/modules/` и перезапустите Foundry. При переходе со сборки разработки с номером выше 1.0.0 используйте ручную установку и сохраните имя папки `hc-dnd5e`. [Релизы](https://github.com/y-deda-povis/HC-DND5e/releases)
+4. Установите и активируйте модуль в своём игровом мире.
 
-Автор — **y_deda_povis**. [GNU GENERAL PUBLIC LICENSE Version 3](LICENSE) · [История изменений](CHANGELOG.md)
+Для ручной установки воспользуйтесь разделом [Releases](https://github.com/y-deda-povis/HC-DND5e/releases).
 
-## English
+## 💬 Обратная связь
 
-A module for **Foundry VTT v14** and **D&D 5e 6.0.6 or later**. The manifest lists Foundry 14.370 and D&D 5e 6.1.1 as verified versions. The interface is available in Russian and English.
+Если вы обнаружили ошибку, столкнулись с проблемой совместимости или хотите предложить новую механику, воспользуйтесь разделом [Issues](https://github.com/y-deda-povis/HC-DND5e/issues).
 
-### Features
+Буду рад вашим отзывам и впечатлениям от использования модуля в реальных игровых сессиях.
 
-- **Shield Block.** The bearer of an equipped shield can block incoming damage. Hardness absorbs part of it, and the bearer and shield both take the remainder. Hardness can be a fixed value or a roll formula.
-- **Durability.** The shield sheet shows HP, Broken Threshold, condition, and AC bonus. Configure AC penalties, automatic unequipping and re-equipping, and whether a destroyed shield can be repaired.
-- **Take Cover and Shield Bash.** Take Cover behind a tower shield to gain AC and Dexterity saving throw bonuses. Shield Bash uses an improvised weapon attack with configurable damage.
+Если вам понравился модуль, поддержите его, поставив ⭐ звезду репозиторию.
 
-· Shield Block prompt and result card (screenshot above)
+---
 
-### Configuration
+# English
 
-The GM can choose the resource spent on a block, who receives the prompt, and the decision timer. Incoming damage can be hidden and eligible sources restricted. The module includes a blacklist, custom shield templates, repair rules, chat card styles, and separate sounds for damage, breaking, and destruction. The **As Intended** preset fills in world settings with values you can customize.
+**Hardness & Cover: D&D 5e** is a module for Foundry VTT v14 that expands the standard shield mechanics of D&D 5e, inspired by the defensive mechanics of Pathfinder 2e.
 
-The module works with standard D&D 5e damage application. The compendium includes macros to disable blocking for selected tokens or the entire world.
+Shields become more than just a passive bonus to Armor Class — they become полноценные tactical tools. Block incoming damage, sacrifice your shield's durability to protect your character, take cover behind tower shields, and use shields as weapons.
 
-· Shield Block section of the module settings (screenshot above)
+The module automates these mechanics while providing GMs with extensive customization options to accommodate their own house rules.
 
-### Compatibility
+## ⚔️ Key Features
 
-Versions used as integration targets for Foundry VTT 14.370 and D&D 5e 6.1.1.
+### 🛡️ Shield Block
 
-| Module | Version | What Hardness & Cover accounts for |
-| --- | --- | --- |
-| Midi-QOL | `14.7.0` | Shield Block before damage application and shared resource tracking |
-| Dynamic Active Effects (DAE) | `14.6.10` | Take Cover active effects and the key for disabling Shield Block |
-| Tidy 5e Sheets | `15.0.1` | Shield status panel in the item description |
-| Coven’s Automation Toolkit (CAT) | `0.1.10` | Shield Block prompt after damage modifiers |
-| Cauldron of Plentiful Resources (chris-premades) | `2.1.10` | Reaction restrictions used by automations |
-| Gambit’s Premades | `3.0.8` | Reaction restrictions and Fury of the Small bonus damage |
-| Face and Back | `1.1.2` | Final attack direction after defensive turning |
+When taking incoming damage, a character with an equipped shield can choose to block it.
 
-### Installation
+Each shield has a **Hardness** value that determines how much damage it absorbs. Any remaining damage is dealt to both the character and the shield.
 
-1. In Foundry, open **Add-on Modules → Install Module**, paste the manifest URL, and click **Install**. [Module manifest](https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json)
-2. In a D&D 5e world, enable **Hardness & Cover: D&D 5e**, equip a shield, and open its description.
+For example, blocking 18 damage with a shield that has a Hardness of 5:
 
-To install manually, extract the `hc-dnd5e` folder from the release ZIP into `Data/modules/` and restart Foundry. When moving from a development build numbered above 1.0.0, install manually and keep the `hc-dnd5e` folder name. [Releases](https://github.com/y-deda-povis/HC-DND5e/releases)
+| Attribute | Value |
+|---|---:|
+| Incoming damage | 18 |
+| Absorbed damage | 5 |
+| Damage to character | 13 |
+| Damage to shield | 13 |
 
-Author — **y_deda_povis**. [GNU GENERAL PUBLIC LICENSE Version 3](LICENSE) · [Changelog](CHANGELOG.md)
+Hardness can be defined as either a fixed value or a roll formula for example, 2d6+1.
+
+### 💔 Durability & Repair
+
+Shields have their own Hit Points, Broken Threshold, and condition:
+
+- **Intact** — retains its defensive properties.
+- **Broken** — may lose some of its effectiveness.
+- **Destroyed** — its durability is completely depleted.
+
+The GM can customize the consequences of breaking a shield, AC penalties, automatic unequipping, and repair rules.
+
+All relevant attributes and the shield's current condition are displayed directly in the item description.
+
+### 🏰 Take Cover
+
+Characters wielding tower shields can take cover behind them, gaining additional bonuses to Armor Class and Dexterity saving throws.
+
+### ⚔️ Shield Bash
+
+Use your shield for offense as well as defense.
+
+The module allows you to create a weapon based on an equipped shield and customize its properties using the standard D&D 5e system tools.
+
+### 📚 Custom Shield Templates
+
+Create your own shield variants with different Hardness values, Hit Points, and Broken Thresholds.
+
+Custom templates allow you to quickly apply predefined attributes to existing items, simplifying the creation of mundane, magical, and unique shields.
+
+## ⚙️ Configuration & Customization
+
+Hardness & Cover allows you to adapt its mechanics to the needs of your gaming group.
+
+Available configuration options include:
+
+- Configurable resources consumed by Shield Block.
+- Shield Block prompt recipients and decision timer.
+- Hidden incoming damage values.
+- Restrictions on eligible damage sources.
+- Custom shield-breaking consequences and repair rules.
+- User-defined shield templates.
+- Multiple chat card themes.
+- Sound effects for shield damage, breaking, and destruction.
+- Macros for controlling Shield Block availability.
+
+The **As Intended** preset provides a ready-to-play configuration that can be further customized to suit your preferences.
+
+## 🔗 Compatibility
+
+| Requirement | Version |
+|---|---|
+| Foundry VTT | v14 |
+| D&D 5e | 6.0.6+ |
+| Verified Foundry VTT version | 14.370 |
+| Verified D&D 5e version | 6.1.1 |
+| Localization | English / Русский |
+
+The module works with the standard D&D 5e damage application workflow and includes integrations with the following modules:
+
+| Module | Integration version |
+|---|---|
+| Midi-QOL | 14.7.0 |
+| Dynamic Active Effects (DAE) | 14.6.10 |
+| Tidy 5e Sheets | 15.0.1 |
+| Coven’s Automation Toolkit (CAT) | 0.1.10 |
+| Cauldron of Plentiful Resources | 2.1.10 |
+| Gambit’s Premades | 3.0.8 |
+
+### Recommended Modules
+
+- [Token Hands](https://github.com/che6ip/Token-hands/)
+- [D&D 5e: Token Hands](https://github.com/che6ip/Token-hands-DnD5e)
+
+## 📥 Installation
+
+1. Open the Add-on Modules tab in Foundry VTT.
+2. Click Install Module.
+3. Paste the following manifest URL:
+
+`https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json`
+
+4. Install and enable the module in your game world.
+
+For manual installation, visit the [Releases](https://github.com/y-deda-povis/HC-DND5e/releases) page.
+
+## 💬 Feedback & Support
+
+If you encounter a bug, experience compatibility issues, or have suggestions for new features, please visit the [Issues](https://github.com/y-deda-povis/HC-DND5e/issues) section.
+
+Feedback and experiences from actual gameplay are always welcome.
+
+If you enjoy the module, consider supporting it by giving the repository a ⭐ star.
+
+---
+
+## 📜 License / Лицензия
+
+GNU General Public License v3.0
+
+**Author / Автор:** y_deda_povis
+
+[License](LICENSE) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/y-deda-povis/HC-DND5e/releases)
