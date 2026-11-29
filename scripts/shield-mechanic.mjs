@@ -7,6 +7,7 @@
 
 const MODULE_ID = "hc-dnd5e";
 const SYSTEM_ID = "dnd5e";
+const FACE_AND_BACK_ID = "face-and-back";
 const CONFIG_FLAG = "config";
 const STATE_FLAG = "state";
 const BLOCK_BANNED_FLAG = "blockBanned";
@@ -76,7 +77,7 @@ function damageSource(context = {}) {
 }
 
 function isRearAttack(actor, context = {}, target) {
-  const module = "face-and-back";
+  const module = FACE_AND_BACK_ID;
   if (!game.modules.get(module)?.active) return false;
   const record = context.damageItem ?? context.ditem;
   const cardUuid = context.midi?.itemCardUuid ?? midiRecordOptions(record)?.midi?.itemCardUuid;
@@ -511,6 +512,10 @@ function blockResourceAPI(cost) {
   return cost !== "reaction" || setting("syncMidiReaction") ? midiAPI() : null;
 }
 
+function midiActionFlags(actor) {
+  return game.modules.get("midi-qol")?.active ? actor.getFlag("midi-qol", "actions") : undefined;
+}
+
 function canSpendBlockResource(actor, cost = blockResource()) {
   if (cost === "reaction" && actor.appliedEffects?.some(effect =>
     effect._stats?.compendiumSource === "Compendium.dnd5e.effects.ActiveEffect.tZuPpkTWg8lVjxhL"
@@ -518,8 +523,8 @@ function canSpendBlockResource(actor, cost = blockResource()) {
   if (!game.combat?.started) return true;
   const api = blockResourceAPI(cost);
   if (api?.[BLOCK_RESOURCES[cost].has]?.(actor)) return false;
-  if (actor.appliedEffects?.some(effect => {
-    const turn = effect.getFlag?.("face-and-back", "defensiveTurn");
+  if (game.modules.get(FACE_AND_BACK_ID)?.active && actor.appliedEffects?.some(effect => {
+    const turn = effect.getFlag?.(FACE_AND_BACK_ID, "defensiveTurn");
     return turn?.combatId === game.combat.id && turn.cost === cost;
   })) return false;
   const last = actor.getFlag(MODULE_ID, BLOCK_RESOURCES[cost].flag)
@@ -532,7 +537,7 @@ async function spendBlockResource(actor, cost) {
   if (!game.combat?.started) return;
   const api = blockResourceAPI(cost);
   const resource = BLOCK_RESOURCES[cost];
-  const used = () => resource.counter ? number(actor.getFlag("midi-qol", "actions")?.[resource.counter]) : 0;
+  const used = () => resource.counter ? number(midiActionFlags(actor)?.[resource.counter]) : 0;
   const before = used();
   const spent = {
     combatId: game.combat.id,
@@ -566,7 +571,7 @@ async function resetShieldResourcesOnTurn(combat, previous, current) {
       if (!last || last.combatId !== combat.id) continue;
       if (last.round === current.round && last.spentCombatantId === current.combatantId) continue;
       const api = blockResourceAPI(cost);
-      const actions = actor.getFlag("midi-qol", "actions");
+      const actions = midiActionFlags(actor);
       const resetMode = cost === "reaction" ? actions?.reactionsReset : cost === "bonus" ? actions?.bonusActionsReset : undefined;
       const shared = last.midiTracked ?? (cost === "reaction" && (actions?.reactionsUsed > 0 || api?.hasUsedReaction?.(actor)));
       if (shared && (!resetMode || ["onTurnStart", "eachTurn"].includes(resetMode))) {
@@ -1437,7 +1442,7 @@ async function clearTowerCoverAtTurnStart(combat, previous, current) {
     }
     // Foundry завершил пакетное удаление. Маркер мог остаться после ошибки в старой версии модуля.
     const bonusMarker = actor.effects.get?.("dnd5ebonusaction");
-    const reset = actor.getFlag("midi-qol", "actions")?.bonusActionsReset;
+    const reset = midiActionFlags(actor)?.bonusActionsReset;
     if (setting("coverActionCost") === "bonus" && bonusMarker?.duration?.expiry === "targetStart"
       && (!reset || ["eachTurn", "onTurnStart"].includes(reset))) {
       await midiAPI()?.removeBonusActionUsed?.(actor, true);

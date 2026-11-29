@@ -2,7 +2,7 @@
   "id": "hc-dnd5e",
   "title": "Hardness & Cover: D&D 5e",
   "description": "Блок щитом, твёрдость, прочность, ремонт, укрытие и удар щитом. / Shield Block, Hardness, durability, repair, Take Cover, and Shield Bash.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     {
       "name": "y_deda_povis",
@@ -62,7 +62,7 @@
   "socket": true,
   "url": "https://github.com/y-deda-povis/HC-DND5e",
   "license": "LICENSE",
-  "changelog": "https://github.com/y-deda-povis/HC-DND5e/releases/tag/1.0.0",
+  "changelog": "https://github.com/y-deda-povis/HC-DND5e/releases/tag/v1.0.1",
   "manifest": "https://github.com/y-deda-povis/HC-DND5e/releases/latest/download/module.json",
-  "download": "https://github.com/y-deda-povis/HC-DND5e/releases/download/1.0.0/hc-dnd5e-v1.0.0.zip"
+  "download": "https://github.com/y-deda-povis/HC-DND5e/releases/download/v1.0.1/hc-dnd5e-v1.0.1.zip"
 }
