@@ -9,7 +9,7 @@
 
 # Русский
 
-**Hardness & Cover: D&D 5e** — модуль для Foundry VTT v14, расширяющий стандартные механики щитов в D&D 5e и вдохновлённый системой защиты из Pathfinder 2e.
+**Hardness & Cover: D&D 5e** — модуль для Foundry VTT v14, расширяющий стандартные механики щитов в D&D 5e и вдохновлённый системой щитов из Pathfinder 2e.
 
 Щиты перестают быть просто пассивным бонусом к классу брони и становятся полноценным тактическим инструментом. Блокируйте входящий урон, жертвуйте прочностью щита ради защиты персонажа, укрывайтесь за башенными щитами и используйте их в качестве оружия.
 
@@ -138,7 +138,7 @@ Hardness & Cover позволяет адаптировать механики п
 
 # English
 
-**Hardness & Cover: D&D 5e** is a module for Foundry VTT v14 that expands the standard shield mechanics of D&D 5e, inspired by the defensive mechanics of Pathfinder 2e.
+**Hardness & Cover: D&D 5e** is a module for Foundry VTT v14 that expands the standard shield mechanics of D&D 5e, inspired by the shield mechanics of Pathfinder 2e.
 
 Shields become more than just a passive bonus to Armor Class — they become полноценные tactical tools. Block incoming damage, sacrifice your shield's durability to protect your character, take cover behind tower shields, and use shields as weapons.
 
