@@ -1,0 +1,12 @@
+{
+  "name": "hc-dnd5e-sheet-tests",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test": "node --test sheet.test.mjs"
+  },
+  "devDependencies": {
+    "handlebars": "4.7.10",
+    "linkedom": "0.18.15"
+  }
+}

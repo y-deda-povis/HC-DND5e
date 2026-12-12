@@ -1,6 +1,6 @@
 /**
  * Hardness & Cover: D&D 5e
- * Foundry VTT 14.370
+ * Foundry VTT 14.371
  *
  * Надетый исправный щит позволяет блокировать урон без отдельного поднятия щита.
  */
@@ -516,10 +516,13 @@ function midiActionFlags(actor) {
   return game.modules.get("midi-qol")?.active ? actor.getFlag("midi-qol", "actions") : undefined;
 }
 
+function isNoReactionsEffect(effect) {
+  return effect._stats?.compendiumSource === "Compendium.dnd5e.effects.ActiveEffect.tZuPpkTWg8lVjxhL"
+    || effect.img === "systems/dnd5e/icons/svg/statuses/no-reactions.svg";
+}
+
 function canSpendBlockResource(actor, cost = blockResource()) {
-  if (cost === "reaction" && actor.appliedEffects?.some(effect =>
-    effect._stats?.compendiumSource === "Compendium.dnd5e.effects.ActiveEffect.tZuPpkTWg8lVjxhL"
-    || effect.img === "systems/dnd5e/icons/svg/statuses/no-reactions.svg")) return false;
+  if (cost === "reaction" && actor.appliedEffects?.some(isNoReactionsEffect)) return false;
   if (!game.combat?.started) return true;
   const api = blockResourceAPI(cost);
   if (api?.[BLOCK_RESOURCES[cost].has]?.(actor)) return false;
@@ -2055,7 +2058,9 @@ Hooks.on("deleteActiveEffect", effect => {
   if (effect.id === "dnd5ereaction000") refreshReactionDisplay(effect.parent);
 });
 function refreshShieldBlockEffect(effect, changes) {
-  if (changes?.system?.changes !== undefined || effect.system?.changes?.some(change => change.key === BLOCK_EFFECT_KEY)) {
+  // «Нет реакций» действует даже без записей в system.changes.
+  if (isNoReactionsEffect(effect) || changes?.system?.changes !== undefined
+    || effect.system?.changes?.some(change => change.key === BLOCK_EFFECT_KEY)) {
     const actor = effect.parent?.actor ?? effect.parent;
     if (actor?.documentName === "Actor") refreshShieldSheets(actor);
   }

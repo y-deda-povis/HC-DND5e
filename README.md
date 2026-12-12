@@ -1,6 +1,6 @@
 # 🛡️ Hardness & Cover: D&D 5e
 
-[![Foundry VTT](https://img.shields.io/badge/Foundry-v14.370-1682c4?style=flat-square&labelColor=444444)](https://github.com/y-deda-povis/HC-DND5e/blob/main/module.json)
+[![Foundry VTT](https://img.shields.io/badge/Foundry-v14.371-1682c4?style=flat-square&labelColor=444444)](https://github.com/y-deda-povis/HC-DND5e/blob/main/module.json)
 [![DnD5e](https://img.shields.io/badge/DnD5e-v6.0.6%2B-1682c4?style=flat-square&labelColor=444444)](https://github.com/y-deda-povis/HC-DND5e/blob/main/module.json)
 [![Latest Release](https://img.shields.io/github/v/release/y-deda-povis/HC-DND5e?style=flat-square&label=Latest%20release&color=1682c4&labelColor=444444)](https://github.com/y-deda-povis/HC-DND5e/releases/latest)
 
@@ -94,20 +94,23 @@ Hardness & Cover позволяет адаптировать механики п
 |---|---|
 | Foundry VTT | v14 |
 | D&D 5e | 6.0.6+ |
-| Проверенная версия Foundry VTT | 14.370 |
-| Проверенная версия D&D 5e | 6.1.1 |
+| Проверенная версия Foundry VTT | 14.371 |
+| Проверенная версия D&D 5e | 6.1.2 |
 | Локализация | Русский / English |
 
-Модуль работает со стандартным применением урона D&D 5e и учитывает особенности следующих модулей:
+Модуль поддерживает штатное применение урона D&D 5e. В таблице приведены проверенные версии дополнительных модулей.
 
-| Модуль | Версия интеграции |
+| Модуль | Проверенная версия |
 |---|---|
-| Midi-QOL | 14.7.0 |
-| Dynamic Active Effects (DAE) | 14.6.10 |
-| Tidy 5e Sheets | 15.0.1 |
-| Coven’s Automation Toolkit (CAT) | 0.1.10 |
-| Cauldron of Plentiful Resources | 2.1.10 |
+| Midi-QOL | 14.7.3 |
+| Dynamic Active Effects (DAE) | 14.6.12 |
+| Tidy 5e Sheets | 15.2.0 |
+| Coven’s Automation Toolkit (CAT) | 0.1.14 |
+| Cauldron of Plentiful Resources | 2.1.14 |
 | Gambit’s Premades | 3.0.8 |
+| Face and Back | 1.7.0 |
+
+Для Midi-QOL и DAE используйте ветку D&D 6. Сборка CPR 2.1.14 предварительная.
 
 ### Рекомендуемые модули
 
@@ -217,20 +220,23 @@ To quickly configure an existing shield, right‑click it, select “Edit,” an
 |---|---|
 | Foundry VTT | v14 |
 | D&D 5e | 6.0.6+ |
-| Verified Foundry VTT version | 14.370 |
-| Verified D&D 5e version | 6.1.1 |
+| Verified Foundry VTT version | 14.371 |
+| Verified D&D 5e version | 6.1.2 |
 | Localization | English / Русский |
 
-The module works with the standard D&D 5e damage application workflow and includes integrations with the following modules:
+The module supports standard D&D 5e damage application. The table lists the optional modules tested together.
 
-| Module | Integration version |
+| Module | Tested version |
 |---|---|
-| Midi-QOL | 14.7.0 |
-| Dynamic Active Effects (DAE) | 14.6.10 |
-| Tidy 5e Sheets | 15.0.1 |
-| Coven’s Automation Toolkit (CAT) | 0.1.10 |
-| Cauldron of Plentiful Resources | 2.1.10 |
+| Midi-QOL | 14.7.3 |
+| Dynamic Active Effects (DAE) | 14.6.12 |
+| Tidy 5e Sheets | 15.2.0 |
+| Coven’s Automation Toolkit (CAT) | 0.1.14 |
+| Cauldron of Plentiful Resources | 2.1.14 |
 | Gambit’s Premades | 3.0.8 |
+| Face and Back | 1.7.0 |
+
+Use the D&D 6 release channel for Midi-QOL and DAE. CPR 2.1.14 is a pre-release.
 
 ### Recommended Modules
 
@@ -261,7 +267,7 @@ If you enjoy the module, consider supporting it by giving the repository a ⭐ s
 
 ## 📜 License / Лицензия
 
-GNU General Public License v3.0
+GNU General Public License v3.0 (GPL-3.0)
 
 **Author / Автор:** y_deda_povis
 
